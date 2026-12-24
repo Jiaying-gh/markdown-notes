@@ -1,134 +1,134 @@
-# Basic Syntax
+# 基础语法
 
-## Italic  
-  Put two underlines "_" around the text.  
+## 斜体  
+  在文本两侧各加两条下划线“_”。  
   
-!!!example Example
-    I _will_ get a good job.
+!!!example "示例"
+    我 _一定_ 会找到一份好工作。
       
 
-## Bold  
-  Put two asterisks "*" (preferred) or underlines "_" around the text.
+## 粗体  
+  在文本两侧各加两个星号“*”（推荐）或两条下划线“_”。
 
-!!!example Example
-    I **will** get a good job.
+!!!example "示例"
+    我 **一定** 会找到一份好工作。
 
-!!!note Note
-    If you need to make texts both italic and bold, put two asterisks on the outside to make it more legible. `For example, I **_will_** get a good job.`
+!!!note "说明"
+    如果需要让文本同时呈现斜体和粗体，请把两个星号放在最外层，这样更易读。`For example, I **_will_** get a good job.`
 
 
-## Headers  
-Put the same number of hash masks "#" as the size of the header level.  
-Six levels are available. 
+## 标题  
+在标题文字前加上与标题级别相同数量的井号“#”。  
+共有六级标题可用。 
 
-!!!example Example
-    # Header 1  
-    ## Header 2  
-    ### Header 3
-    #### Header 4
-    ##### Header 5
-    ###### Header 6
+!!!example "示例"
+    # 标题 1  
+    ## 标题 2  
+    ### 标题 3
+    #### 标题 4
+    ##### 标题 5
+    ###### 标题 6
 
-## Links  
-### Inline links  
+## 链接  
+### 行内链接  
 
-Inline links attach the links right after the link text in the Markdown file.  
-Put a pair of square brackets "[]" around the link text and a pair of parenthesis "()" around the link.   
+行内链接把链接地址直接写在 Markdown 文件中链接文字的后面。  
+在链接文字两侧加一对方括号“[]”，在链接地址两侧加一对圆括号“()”。   
 
-!!!note Note
-    Do not place a space between the link text and the link, otherwise the square brackets show in the rendered content. 
+!!!note "说明"
+    链接文字与链接地址之间不要加空格，否则方括号会显示在渲染结果中。 
 
-!!!example Example
-    I will get a good job on [LinkIn](https://www.linkedin.com/).  
+!!!example "示例"
+    我会在 [LinkIn](https://www.linkedin.com/) 上找到一份好工作。  
 
-### Reference links  
-Reference links allow you to put links at the end of the Markdown file so as to manage them in a unified way.  
-The link is actually a reference to another place in the file.  
+### 引用式链接  
+引用式链接可以把链接放在 Markdown 文件的末尾，以便统一管理。  
+它实际上是对文件中另一处内容的引用。  
 
-Put a pair of square brackets around the link text and reference text. At the end of the file, copy and paste the reference text with brackets, and then follow the right bracket with a colon and the link.  
+在链接文字和引用标签两侧各加一对方括号。然后在文件末尾复制粘贴带方括号的引用标签，并在右方括号后加上冒号和链接地址。  
     
-!!!example Example
-    I will get a good job on [LinkIn][job website].
+!!!example "示例"
+    我会在 [LinkIn][求职网站] 上找到一份好工作。
     
-[job website]: https://www.linkedin.com/  
+[求职网站]: https://www.linkedin.com/  
 
-!!!note Note
-    Both types of links are rendered the same way.
+!!!note "说明"
+    两种链接的渲染效果相同。
 
-## Images  
-### Inline images
-Put an exclamation mark "!" before the alt  text, and follow the alt text with the link in a pair of parenthesis.  
+## 图片  
+### 行内图片
+在替代文本前加一个感叹号“!”，并在替代文本后紧跟用圆括号括起来的链接地址。  
 
-!!!note Why we need alx text
-    - Users may use screen readers.
-    - Users may have limited network speed to load an image.  
+!!!note "为什么需要替代文本"
+    - 用户可能会使用屏幕阅读器。
+    - 用户的网络速度可能有限，导致图片无法顺利加载。  
 
-![oak tree](./notes-images/oak-tree.webp)
+![橡树](./notes-images/oak-tree.webp)
 
-### Reference images
-1. Put an exclamation mark "!" before the link  text.
-2. Put a pair of square brackets around the link text and reference text.
-3. At the end of the file, copy and paste the reference text with brackets, and then follow the right bracket with a colon and the link.
+### 引用式图片
+1. 在链接文字前加一个感叹号“!”。
+2. 在链接文字和引用标签两侧各加一对方括号。
+3. 在文件末尾复制粘贴带方括号的引用标签，并在右方括号后加上冒号和链接地址。
 
-!!!note Note  
-    Do not place a space between the exclamation mark and the left square bracket.
+!!!note "说明"  
+    感叹号与左方括号之间不要留空格。
 
-![daisy][daisy flower]  
+![雏菊][雏菊花]  
 
 
-## Block quotes
-Put a greater than ">" caret before the quote.  
-This is to indicate that the content is from somewhere else.
-After rendering, it will be dented and has a colored line at the left of the content.
-You can place other markdown elements in a block quote.
+## 块引用
+在引用内容前加一个大于号“>”。  
+这表示该内容来自其他地方。
+渲染后，引用内容会缩进，并在左侧显示一条彩色竖线。
+你可以在块引用中放置其他 Markdown 元素。
 
-!!!example Example
-    The following sentence is a quote.
-    > The only thing we have to fear is fear itself.  
+!!!example "示例"
+    下面这句话是一段引用。
+    > 我们唯一需要恐惧的，就是恐惧本身。  
 
-To quote multiple paragraphs in a single block quote, place > before each paragraph, including the blank line.
+要在单个块引用中引用多个段落，请在每一段前都加上 >，包括空行。
 
-To end a quote block, leave a blank line after it.
+要结束块引用，请在它后面留一个空行。
 
-## Line breaks  
-### Hard breaks  
-Press Enter, and put a space before the new line. 
+## 换行  
+### 硬换行  
+按 Enter，并在新行前加一个空格。 
 
-### Soft breaks  
- Put two spaces after the previous line, and then press Enter.  
+### 软换行  
+ 在上一行末尾加两个空格，然后按 Enter。  
 
-## Lists
-### Unordered lists
-Place a asterisk "*" before each item.  
+## 列表
+### 无序列表
+在每个列表项前加一个星号“*”。  
 
-!!!example Example
-    * Sun
-    * Moon
-    * Venus
+!!!example "示例"
+    * 太阳
+    * 月亮
+    * 金星
 
-To insert a lower-level list, indent one asterisk more before the preceding item.  
+要插入下一级列表，请在前一个列表项前再多缩进一个星号。  
 
-!!!example Example
-    * Fruit  
-      * Lemon
-      * Apple
-      * Blueberry
+!!!example "示例"
+    * 水果  
+      * 柠檬
+      * 苹果
+      * 蓝莓
 
-### Ordered lists
-Place the number before the step.
+### 有序列表
+在步骤前加上数字。
 
-!!!example Example
-    1. Write markdown files.
-    2. Upload file to Github.  
+!!!example "示例"
+    1. 编写 Markdown 文件。
+    2. 把文件上传到 GitHub。  
 
-### List texts
-Start a new line, and then indent the line by at least one space.
+### 列表文字
+另起一行，并至少缩进一个空格。
 
-!!!example Example
-    1. Upload markdown files to  Github.  
-       Make sure the files are closed.
+!!!example "示例"
+    1. 把 Markdown 文件上传到 GitHub。  
+       确保文件已关闭。
 
-<!--以下为链接--!>
-[daisy flower]: ./notes-images/daisy.webp
+<!-- 以下为链接 -->
+[雏菊花]: ./notes-images/daisy.webp
 
 

@@ -1,0 +1,5 @@
+﻿http://127.0.0.1:8000/
+http://127.0.0.1:8000/resume/
+http://127.0.0.1:8000/notes/markdown-syntax-basic/
+http://127.0.0.1:8000/portfolio/文档架构/UM-ZH/
+http://127.0.0.1:8000/portfolio/文档架构/IM-ZH/

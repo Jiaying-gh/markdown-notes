@@ -1,0 +1,1 @@
+﻿ 'date: ' + (Get-Date -Format 'yyyy-MM-dd HH:mm:ss zzz'); 'branch: ' + (git branch --show-current); 'commit: ' + (git rev-parse HEAD); ''; 'mkdocs: ' + (& 'D:\学习软件\python.exe' -m mkdocs --version 2>&1 | Out-String).Trim(); & 'D:\学习软件\python.exe' -m pip list 2>$null | Select-String -Pattern '^(mkdocs|mkdocs-material|mkdocs-material-extensions|pymdown-extensions|PyMdown|babel) ' 
