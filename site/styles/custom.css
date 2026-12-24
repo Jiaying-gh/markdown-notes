@@ -1,5 +1,6 @@
 /* styles/custom.css */
 
+
 /* Example 提示框样式 - 与 GitHub Alerts 风格统一 */
 .markdown-alert-example {
     padding: 0.75rem 1rem;
@@ -42,4 +43,13 @@ dl dt {
 
 dl dd {
     font-weight: normal;
+}
+
+:root {
+    --md-primary-fg-color: #556B2F;
+}
+
+.navbar.bg-primary {
+    background-image: none !important;              /* 移除主题自带的渐变背景 */
+    background-color: #556B2F !important;          /* 设置为你想要的绿色 */
 }

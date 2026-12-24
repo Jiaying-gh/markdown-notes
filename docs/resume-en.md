@@ -1,7 +1,7 @@
-# Jiaying Li
-**Technical Writer / Technical Documentation Engineer**
-
-📞 13691796595 ｜ 📧 sisuzanel@163.com
+# Jiaying Li （Jane）
+**Job Title: Technical Writer / Technical Documentation Engineer**  
+**Phone: 13691796595**  
+**Email: sisuzanel@163.com**
 
 ---
 
@@ -9,40 +9,43 @@
 
 **2021.12 – Present｜ Hytera ｜Technical Translation Engineer**
 
-- Develop and translate software documentation using MadCap Flare and Word, delivering user manuals, online help, API descriptions, and release notes.
-- Collaborate closely with R&D and QA teams to understand product features; designed document information architecture to improve user-friendliness, content consistency, and readability across product documentation.
-- Led software UI internationalization efforts, delivering 50,000+ English UI strings; proposed interaction improvements from a user perspective to enhance product internationalization and overall usability.
-- Contributed to refining team writing standards, regularly organized knowledge-sharing sessions, and helped institutionalize personal expertise into team processes.
+- Develop and translate product documentation using MadCap Flare and Microsoft Word, delivering user assistance content such as user manuals, installation guides, release notes, and FAT.
+- Collaborate with software developers, QA teams, and product managers to understand product features and ensure the information accuracy. 
+- Design document architecture to present information logically and clearly to help users get tasks done.
+- Create operation and troubleshooting flowcharts with Visio and PowerPoint, modify CAD drawings. 
+- Contribute to interface microcopy, delivering 50,000+ English UI strings; propose interaction improvements from a user perspective to enhance product internationalization and overall usability.
+- Contribute to shaping and improving writing standards, organize regular internal knowledge-sharing sessions. Proactively wrote an operation guide of an authoring tool with content tailored to regular workflows.
 
 **2018.07 – 2020.07｜New Oriental Shenzhen｜English Teacher｜**
 
-- Led a 7-member Grade 7 curriculum team, overseeing courseware review and building the teaching materials system from the ground up.
-- Delivered teaching and parent communication with a retention rate ranking in the top three across the 23-member English department.
+- Led a 7-member Grade 7 curriculum team, managed courseware reviews, and built the teaching materials system from the ground up.
+- Taught classes and maintained parent communication, with a student retention rate ranking in the top three among 23 colleagues in the English department.
 
 ---
 
 ## Projects
 
-**2026.03 – Present｜Personal Technical Writing Portfolio Website**
+**2026.03 – Present｜My Own Site**
 
-- Built a personal portfolio site with MkDocs ([jiaying-gh.github.io/markdown-notes](https://jiaying-gh.github.io/markdown-notes/)).
-- Authored 12+ Markdown files in VS Code following Docs-as-Code principles, showcasing multiple documentation types including user manuals and API references.
-- Integrated and customized the third-party Cinder theme; leveraged Admonition extensions to visually distinguish callout content from body text.
-- Managed document versioning with Git and automated deployment via GitHub Pages.
-- Integrated Google Analytics to monitor site traffic and visitor engagement.
+- Built a personal site with MkDocs ([jiaying-gh.github.io/markdown-notes](https://jiaying-gh.github.io/markdown-notes/)).
+- Followed the Docs-as-Code principle and authored Markdown files in VS Code, to showcase an installation guide and a user manual.
+- Used the Markdown plugin Admonition to extend rendering styles.
+- Managed document versioning with Git and automated deployment with GitHub Pages.
+- Integrated Google Analytics to monitor site traffic.
 
 **2025.10 – 2025.12｜Telecom Software Solution Documentation**
 
-- Updated 100+ topics using MadCap Flare, delivering output in H5, WebHelp, and PDF formats. Applied conditions and snippets for single-source content management and reuse, significantly reducing maintenance overhead. The project covered 30 documents totaling 200,000 words.
+- The project covered 30 documents totaling 200,000 words. Updated 100+ topics using MadCap Flare, delivering outputs in H5, WebHelp, and PDF formats. Applied conditions and snippets to achieve single-source content management and across-document content reuse, to ensure content consistency and reduce maintenance cost. 
 
 ---
 
 ## Skills & Tools
 
-- **Documentation**: MadCap Flare, Markdown, MkDocs, Oxygen XML Editor (DITA)
+- **Documentation**: MadCap Flare, Markdown, Oxygen XML Editor (DITA)
 - **Graphics & Design**: Visio, PowerPoint, ZWCAD, Figma
 - **Version Control**: Git, Tortoise SVN
-- **Language**: TEM-8 (Test for English Majors – Band 8); able to independently author and translate technical documentation in both Chinese and English
+- **Static Site Generation: MKDocs**
+- **Language**: TEM-8, able to independently author and translate technical documentation in both Chinese and English
 
 ---
 
@@ -54,4 +57,4 @@
 
 **2014.09 – 2018.06｜Sichuan International Studies University｜Translation｜Bachelor of Arts**
 
-- Received university scholarship for three consecutive years (top 15%); GPA: 4.1
+- Received scholarship for three consecutive years (top 15%); GPA: 4.1
