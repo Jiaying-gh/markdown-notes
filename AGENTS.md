@@ -1,61 +1,56 @@
 # AGENTS.md
 
-This file is the global index for coding agents working in this repository. DeepSeek Harness (DSH) loads it automatically as workspace instructions; other agents use it too. Harness-specific files and how to activate them are listed under [Harness index](#harness-index); the bilingual site conventions are under [Internationalization](#internationalization-i18n).
+This file is the global index for coding agents working in this repository. The site is a bilingual MkDocs site: Simplified Chinese is the default locale and English is available at `/en/`. Harness-specific files are listed under [Harness index](#harness-index).
 
 ## Commands
 
 - `pip install -r requirements.txt` — Install the pinned docs toolchain (MkDocs, Material, static-i18n)
-- `mkdocs serve` — Start dev server at http://127.0.0.1:8000 (Chinese at `/`, English at `/en/`)
-- `mkdocs build --strict` — Build the static site; add `--site-dir <dir>` if you do not want to overwrite the tracked `site/` directory
-- `python scripts/check_i18n.py` — Check bilingual page pairs, leftover Chinese in English prose, placeholders and local links
-- `mkdocs gh-deploy` — Deploy to the `gh-pages` branch (only when the user explicitly confirms)
+- `mkdocs serve` — Start dev server at http://127.0.0.1:8000 (the site is served under `/markdown-notes/`)
+- `mkdocs build` — Regenerate the static site in `site/`
+- `python scripts/check_i18n.py` — Check bilingual pairs, language-specific portfolio pages, leftover Chinese in English prose and local links
+- `mkdocs gh-deploy` — Deploy to `gh-pages` (only when the user explicitly confirms)
 
 ## Dependencies
 
 - Pinned in `requirements.txt`: `mkdocs==1.6.1`, `mkdocs-material==9.7.6`, `mkdocs-static-i18n==1.3.1`
-- Python 3.14.3 is the version used for the i18n migration.
+- Python 3.14.3 is currently used for the build.
 - Material `font: false` is intentional: the site uses system fonts and avoids external font requests.
 
 ## Architecture
 
-- **`mkdocs.yml`** — Site configuration: bilingual nav, Material theme, `site_url` (GitHub Pages project sub-path), GA4, i18n plugin, extra CSS/JS and Markdown extensions. `theme.language` and `site_name` are reconfigured per locale by the i18n plugin.
-- **`docs/`** — Source Markdown for the site. Every public page has a Chinese default file (no suffix) and an English file (`*.en.md`):
-  - `index.md` / `index.en.md` — Homepage (个人简介 / About)
-  - `resume.md` / `resume.en.md` — Résumé
-  - `portfolio/index.md` / `portfolio/index.en.md` — Portfolio overview
-  - `portfolio/文档架构/im.md` / `im.en.md` — Installation guide
-  - `portfolio/文档架构/um.md` / `um.en.md` — User manual (Voice Private Call)
-  - `portfolio/how-to-guide.md` / `how-to-guide.en.md` — User manual optimization example
-  - `portfolio/madcap-flare-operation-guide.md` / `.en.md` — MadCap Flare guide
-  - `notes/markdown-syntax-basic.md` / `.en.md`, `markdown-syntax-extended.md` / `.en.md` — Markdown notes
-  - `notes/mkdocs-faq.md` / `.en.md`, `notes/rest-vs-rpc-api.md` / `.en.md` — MkDocs FAQ and API notes
+- **`mkdocs.yml`** — Site configuration: Chinese `nav` as the base navigation, Material theme, GA4, `site_url` (GitHub Pages project sub-path), i18n plugin, search languages, extra CSS/JS and Markdown extensions. The English locale has its own `nav` because the portfolio contents differ by language.
+- **`docs/`** — Source Markdown for the site:
+  - `index.md` / `index.en.md` — 个人简介 / About homepage
+  - `illustrations.md` / `illustrations.en.md` — 文档插图 / Document Illustrations page, showing `images/visio.png`
+  - `portfolio/im.md`, `portfolio/madcap flare-operation-guide.md`, `portfolio/madcap-flare-operation-guide-pdf.md` — Chinese-only portfolio documents; they appear only in Chinese mode. The PDF page links to `portfolio/Madcap Flare-操作指南.pdf` with descriptive clickable text.
+  - `portfolio/app-um.en.md`, `portfolio/radio-um.en.md`, `portfolio/repeater-um.en.md`, `portfolio/web client-UM.en.md` — English-only portfolio documents; they appear only in English mode (the last filename contains a space)
+  - `resume/resume.md` / `resume/resume.en.md` — Chinese / English résumé
+  - `notes/markdown-syntax-basic.md` / `.en.md`, `notes/markdown-syntax-extended.md` / `.en.md`, `notes/mkdocs-faq.md` / `.en.md`, `notes/rest-vs-rpc-api.md` / `.en.md` — 学习笔记 bilingual pairs
   - `stylesheets/custom.css` — Custom CSS (primary green `#556B2F`, alerts, typography)
-  - `javascripts/i18n-preference.js` — Stores the language choice (`localStorage` key `site-language`) and redirects returning English readers from the site root to `/en/`
-  - Legacy redirect stubs (meta refresh): `resume-en/index.html`, `portfolio/文档架构/{UM-ZH,UM-EN,IM-ZH,IM-EN}/index.html`, `portfolio/installation-guide/index.html`
-  - `images/`, `portfolio/media/`, `notes/notes-images/` — Images used by docs
+  - `javascripts/i18n-preference.js` — Stores the language choice (`localStorage` key `site-language`), redirects returning English readers from the site root to `/en/`, and hides search results from the other locale
+  - `images/`, `portfolio/media/`, `notes/notes-images/` — Images used by docs (some English pages have `*.en.*` asset copies)
 - **`scripts/check_i18n.py`** — Standard-library i18n/link checker; run it before committing content changes.
-- **`requirements.txt`** — Reproducible docs dependencies.
-- **`workspace/`** — Planning and migration material, not part of the MkDocs site: `workspace/docs/i18n-plan.md`, `workspace/docs/tasks/`, `workspace/i18n-baseline/`, and `workspace/archive/` (old `installation-guide.md` draft and `docs/README.md`).
-- **`site/`** — Previously generated output, still tracked in git; `mkdocs build` can regenerate it, but prefer `--site-dir` for verification so diffs stay focused.
+- **`site/`** — Generated static-site output, tracked in git; regenerate it with `mkdocs build` when source files or `nav` change.
 - **`cinder/`** — Old Cinder theme assets; the active theme is Material.
 - **`source/`** — Source materials: Word/PowerPoint documents and extracted media.
 - **`basics-bold.litcoffee`** — Standalone Literate CoffeeScript snippet (not part of the MkDocs site).
 - **`mkdocs-notes.md`** — Scratch notes about MkDocs.
+- **`workspace/`** — Historical planning/migration material, not part of the MkDocs site. Some files there describe an earlier i18n setup whose file names and nav are outdated; do not treat those files as current requirements.
 - **`.dsh/`** — DeepSeek Harness configuration and tools (see [Harness index](#harness-index)).
 - **`.claude/`** — Legacy Claude Code configuration, kept unchanged for Claude Code compatibility.
 
 ## Internationalization (i18n)
 
-- **Locales:** Simplified Chinese (`zh`) is the default and is built at `/`; English (`en`) is built at `/en/`. `site_url` is `https://jiaying-gh.github.io/markdown-notes/`; keep the `/markdown-notes/` sub-path so language links and SEO alternates work on GitHub Pages project pages.
-- **Files:** default Chinese pages are unsuffixed (`resume.md`); English copies use the same path plus `.en.md` (`resume.en.md`). Do not invent a `/zh/` prefix for Chinese. `docs/portfolio/文档架构/` keeps its Chinese directory name; canonical page file names are `im.md` and `um.md`.
-- **Edit both languages:** every content change must update the Chinese default file and its `.en.md` counterpart in the same commit. `fallback_to_default: false` is intentional: a missing English page is a build failure, not a silent Chinese fallback. Verify with `python scripts/check_i18n.py`.
+- **Locales:** Simplified Chinese (`zh`) is the default and is built at `/`; English (`en`) is built at `/en/`. `site_url` is `https://jiaying-gh.github.io/markdown-notes/`; use the `/markdown-notes/` sub-path in the browser for both preview and deployment.
+- **File naming:** default Chinese pages are unsuffixed (`resume/resume.md`); English counterparts use the same base name plus `.en.md` (`resume/resume.en.md`). English-only pages also use the `.en.md` suffix (`portfolio/app-um.en.md`) and are referenced in English `nav` by their base path (`portfolio/app-um.md`). Chinese-only portfolio pages (`im.md`, `madcap flare-operation-guide.md`) stay unsuffixed.
+- **Navigation differs by locale:** the base `nav` is Chinese-only; the English `nav` override lists all English pages. In Chinese mode `作品集` shows `im.md`, `madcap flare-operation-guide.md` and the PDF page `madcap-flare-operation-guide-pdf.md`; in English mode `Portfolio` shows the entries currently listed in the English `nav` (Repeater and Web Client user manuals). `简历` / `Resume` shows only the current locale's resume.
+- **Edit both languages:** every shared content change must update the Chinese default file and its `.en.md` counterpart in the same commit. `fallback_to_default: false` is intentional: a missing translation fails the build rather than silently showing Chinese. Verify with `python scripts/check_i18n.py`.
 - **Translate:** headings, prose, table cells, link text, image alt text/captions, admonition text. Do not translate code blocks, commands, paths, URLs or proper names such as MkDocs, Markdown, MadCap Flare, DITA, REST, RPC, API.
-- **Links in content:** use locale-neutral relative paths such as `[Resume](./resume.md)`; never write `.en.md` or a `/en/` prefix in Markdown links. Images may have localized variants (`image.en.png`) referenced without the language suffix.
-- **Language switcher:** `mkdocs-static-i18n` with `reconfigure_material: true` builds per-page alternates and the Material header selector. `docs/javascripts/i18n-preference.js` remembers the choice; the first visit to `/` remains Chinese. Do not enable Material `navigation.instant` (incompatible with the switcher).
-- **Navigation:** one Chinese `nav` skeleton in `mkdocs.yml`; English labels come from `nav_translations`. Language variants must not appear as separate nav entries.
-- **Search/SEO:** the plugin builds one multi-language search index; `i18n-preference.js` hides result groups that link to the other locale so search stays in the current page language. Verify Chinese and English keywords separately, plus `<html lang>`, `hreflang` alternates, canonical URLs and `sitemap.xml`, after structural changes.
-- **Redirects:** old language-specific URLs are kept as static HTML meta-refresh stubs; when adding a renamed page, add/update redirect stubs and validate them with `mkdocs serve`.
-- Plan and task history: `workspace/docs/i18n-plan.md` and `workspace/docs/tasks/README.md` (not part of the public site).
+- **Links in content:** use locale-neutral relative paths (`[Resume](./resume/resume.md)`); never write `.en.md` or `/en/` in Markdown links. For a path containing a space, use angle brackets: `[text](<madcap flare-operation-guide.md>)`.
+- **Language switcher:** `mkdocs-static-i18n` with `reconfigure_material: true` builds per-page alternates and the Material header selector. `docs/javascripts/i18n-preference.js` remembers the choice and redirects returning English readers from the site root to `/en/`. Do not enable Material `navigation.instant` (incompatible with the switcher).
+- **Search:** the search plugin supports `zh` and `en`, with `reconfigure_search: false` in the i18n plugin (its dedupe can remove English article entries with empty body text); the JS filters result groups by locale. Verify both languages after changing search-related code.
+- **Old URLs:** the previous legacy HTML redirect stubs were removed during the reorganization. Do not recreate `.html` wrapper files; current navigation is defined only through Markdown paths in `mkdocs.yml`.
+- Plan/task history lives in `workspace/docs/`; it is not part of the public site.
 
 ## Markdown Extensions Enabled
 
@@ -93,7 +88,7 @@ Run the digest manually with:
 
 ## Notes
 
-- `.gitignore` exists and ignores `.claude/*` and `.vscode/*` (the existing `.claude` files are already tracked). `.dsh/` is meant to be versioned.
-- `site/` is generated output and is currently tracked by git; regenerate it with `mkdocs build` or a `--site-dir` path.
+- `.gitignore` ignores `.claude/*`, `.vscode/*` and `__pycache__/`; `.dsh/` is meant to be versioned.
+- `site/` is generated output and is currently tracked by git; regenerate it with `mkdocs build`.
 - Project pages site deployed via GitHub Pages (`gh-pages` branch).
 - Author: Jiaying (<sisuzanel@163.com>).

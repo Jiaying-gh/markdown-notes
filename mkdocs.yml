@@ -5,17 +5,16 @@ site_description: 李佳盈的个人网站：技术写作作品集与学习笔�
 nav:
   - 个人简介: index.md
   - 作品集:
-    - 作品集概览: portfolio/index.md
-    - 安装文档: portfolio/文档架构/im.md
-    - 用户手册: portfolio/文档架构/um.md
-    - 用户手册优化示例：标题与正文: portfolio/how-to-guide.md
-    - MadCap Flare 入门指南: portfolio/madcap-flare-operation-guide.md
-  - 简历: resume.md
+      - 基站安装文档: portfolio/im.md
+      - 写作软件入门指南: "portfolio/madcap flare-operation-guide.md"
+      - MadCap Flare 操作指南（PDF）: portfolio/madcap-flare-operation-guide-pdf.md
+  - 文档插图: illustrations.md
+  - 简历: resume/resume.md
   - 学习笔记:
-    - Markdown 基础语法: notes/markdown-syntax-basic.md
-    - Markdown 扩展语法: notes/markdown-syntax-extended.md
-    - MkDocs FAQ: notes/mkdocs-faq.md
-    - REST vs RPC API 文档: notes/rest-vs-rpc-api.md
+      - Markdown 基础语法: notes/markdown-syntax-basic.md
+      - Markdown 扩展语法: notes/markdown-syntax-extended.md
+      - MkDocs FAQ: notes/mkdocs-faq.md
+      - REST vs RPC API 文档: notes/rest-vs-rpc-api.md
 
 theme:
   name: material
@@ -41,16 +40,15 @@ extra:
 
 plugins:
   - search:
-      # 显式声明双语分词；插件 1.3.1 的自动去重会误删标题相同的英文空文本文章项
+      # 中英文页面都可被搜索；语言切换脚本会按当前页面过滤结果
       lang:
         - zh
         - en
   - i18n:
       docs_structure: suffix
-      # 缺少任一语言版本时构建失败，禁止静默回退
       fallback_to_default: false
       reconfigure_material: true
-      # 关闭插件去重：否则英文 FAQ 等标题与中文相同的文章项会被当成重复移除
+      # 插件 1.3.1 的搜索去重会误删同标题的英文文章项，改为自行按页面过滤
       reconfigure_search: false
       languages:
         - locale: zh
@@ -62,20 +60,18 @@ plugins:
           build: true
           site_name: Jiaying Li
           site_description: "Jiaying Li's personal site: technical writing portfolio and learning notes."
-          nav_translations:
-            个人简介: About
-            作品集: Portfolio
-            作品集概览: Portfolio Overview
-            安装文档: Installation Guide
-            用户手册: User Manual
-            用户手册优化示例：标题与正文: "User Manual Optimization: Titles and Body Text"
-            MadCap Flare 入门指南: Getting Started with MadCap Flare
-            简历: Resume
-            学习笔记: Notes
-            Markdown 基础语法: Markdown Basics
-            Markdown 扩展语法: Markdown Extended Syntax
-            MkDocs FAQ: MkDocs FAQ
-            REST vs RPC API 文档: REST vs RPC API Documentation
+          nav:
+            - About: index.md
+            - Portfolio:
+                - Repeater User Manual: portfolio/repeater-um.md
+                - Web Client User Manual: "portfolio/web client-UM.md"
+            - Document Illustrations: illustrations.md
+            - Resume: resume/resume.md
+            - Notes:
+                - Markdown Basics: notes/markdown-syntax-basic.md
+                - Markdown Extended Syntax: notes/markdown-syntax-extended.md
+                - MkDocs FAQ: notes/mkdocs-faq.md
+                - REST vs RPC API Documentation: notes/rest-vs-rpc-api.md
 
 markdown_extensions:
   - admonition

@@ -1,7 +1,5 @@
 Welcome to my personal website.
-Here you will find my resume, portfolio, and notes.  
-If you have any suggestions, please feel free to contact me.
-Thank you for your time.
+This site presents my resume, Chinese and English portfolios, and selected notes.
 
 <!--
 ## **Site Overview**
@@ -15,15 +13,16 @@ Here is some information about me.
 ### **Position Applied For**
 Technical Documentation Engineer / Documentation Development Engineer
 
-### **Professional Summary**
-- 5 years of experience in technical writing, with a working knowledge of structured writing (DITA) and Docs-as-code practices.  
-- Deliver clear, accurate, user-oriented technical documentation for software products, including user manuals, product overviews, and API documentation.
+### **Core Strengths**
+- 5 years of experience in technical writing, familiar with structured writing (DITA) and Docs-as-code practices.  
+- Skilled at using image-processing tools to create illustrations for documentation and improve readability.
+- Adept at cross-team communication and collaboration, with a logical approach and a proactive attitude toward confirming information.
 
 ### **Core Competencies**
 |Area|Tools|
 |---|---|
 |Documentation Development|MadCap Flare, Oxygen XML Editor (DITA)|
-|Graphics and Image Editing|Visio, PowerPoint, ZWCAD, Figma|
+|Graphics and Image Editing|Visio, PowerPoint, ZWCAD, Figma, Snipaste|
 |Version Control|Git, TortoiseSVN|
 |Static Site Generation|MkDocs|
 
@@ -32,4 +31,4 @@ Technical Documentation Engineer / Documentation Development Engineer
 - Phone: 13691796595
 - Email: sisuzanel@163.com
 
-For more details, please see my [Resume](./resume.md).
+For more details, please see my [Resume](./resume/resume.md).

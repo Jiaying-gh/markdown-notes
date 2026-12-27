@@ -2,7 +2,9 @@
 """Validate that the MkDocs site is genuinely bilingual.
 
 Checks:
-  * every public page has both a default Chinese file and an English ``*.en.md``;
+  * shared pages have both a default Chinese file and an English ``*.en.md``;
+  * Chinese-only portfolio pages exist only in Chinese; English-only portfolio
+    pages exist only in English;
   * no unexpected Markdown pages exist;
   * English prose contains no leftover Chinese (after removing Markdown link targets
     and code blocks);
@@ -22,20 +24,30 @@ from urllib.parse import unquote
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
 
-# One logical page per line (without the .md / .en.md suffix).
-EXPECTED_PAGES = {
+# Logical pages that exist in both languages (without the .md / .en.md suffix).
+EXPECTED_PAIRS = {
     "index",
-    "resume",
-    "portfolio/index",
-    "portfolio/how-to-guide",
-    "portfolio/madcap-flare-operation-guide",
-    "portfolio/文档架构/im",
-    "portfolio/文档架构/um",
+    "illustrations",
+    "resume/resume",
     "notes/markdown-syntax-basic",
     "notes/markdown-syntax-extended",
     "notes/mkdocs-faq",
     "notes/rest-vs-rpc-api",
 }
+
+# Portfolio documents that intentionally exist in one language only.
+EXPECTED_ZH_ONLY = {
+    "portfolio/im",
+    "portfolio/madcap flare-operation-guide",
+    "portfolio/madcap-flare-operation-guide-pdf",
+}
+EXPECTED_EN_ONLY = {
+    "portfolio/app-um",
+    "portfolio/radio-um",
+    "portfolio/repeater-um",
+    "portfolio/web client-UM",
+}
+EXPECTED_PAGES = EXPECTED_PAIRS | EXPECTED_ZH_ONLY | EXPECTED_EN_ONLY
 
 # Chinese names that may legitimately appear in English prose.
 CJK_ALLOWED = {"李佳盈"}
@@ -139,7 +151,7 @@ def main() -> int:
 
     for page_id in sorted(EXPECTED_PAGES):
         if page_id not in pairs:
-            fail(f"missing expected page pair: {page_id}.md / {page_id}.en.md")
+            fail(f"missing expected page: {page_id}.md or {page_id}.en.md")
 
     for page_id in sorted(set(pairs) - EXPECTED_PAGES):
         fail(
@@ -147,30 +159,52 @@ def main() -> int:
             f"[{relative(pairs[page_id][0])}, {relative(pairs[page_id][1])}]"
         )
 
-    for page_id in sorted(EXPECTED_PAGES & set(pairs)):
+    en_pages: list[Path] = []
+    zh_pages: list[Path] = []
+
+    for page_id in sorted(EXPECTED_PAIRS & set(pairs)):
         zh, en = pairs[page_id]
+        zh_pages.append(zh)
+        en_pages.append(en)
         for path, label in ((zh, "Chinese/default"), (en, "English")):
             if not path.exists():
                 fail(f"missing {label} file: {relative(path)}")
             elif not path.read_text(encoding="utf-8").strip():
                 fail(f"empty {label} file: {relative(path)}")
 
+    for page_id in sorted(EXPECTED_ZH_ONLY & set(pairs)):
+        zh, en = pairs[page_id]
+        zh_pages.append(zh)
+        if not zh.exists() or not zh.read_text(encoding="utf-8").strip():
+            fail(f"missing Chinese-only page: {relative(zh)}")
         if en.exists():
-            text = en.read_text(encoding="utf-8")
-            leftovers = sorted(set(CJK.findall(visible_prose(text))))
-            if leftovers:
-                fail(
-                    f"{relative(en)}: leftover Chinese characters in English prose: "
-                    + "".join(leftovers)
-                )
-            if PLACEHOLDER.search(text):
-                fail(f"{relative(en)}: contains a translation placeholder")
-            check_english_assets(en, text)
+            fail(f"unexpected English counterpart for Chinese-only page: {relative(en)}")
 
+    for page_id in sorted(EXPECTED_EN_ONLY & set(pairs)):
+        zh, en = pairs[page_id]
+        en_pages.append(en)
+        if not en.exists() or not en.read_text(encoding="utf-8").strip():
+            fail(f"missing English-only page: {relative(en)}")
         if zh.exists():
-            text = zh.read_text(encoding="utf-8")
-            if PLACEHOLDER.search(text):
-                fail(f"{relative(zh)}: contains a translation placeholder")
+            fail(f"unexpected Chinese counterpart for English-only page: {relative(zh)}")
+
+    for en in en_pages:
+        if not en.exists():
+            continue
+        text = en.read_text(encoding="utf-8")
+        leftovers = sorted(set(CJK.findall(visible_prose(text))))
+        if leftovers:
+            fail(
+                f"{relative(en)}: leftover Chinese characters in English prose: "
+                + "".join(leftovers)
+            )
+        if PLACEHOLDER.search(text):
+            fail(f"{relative(en)}: contains a translation placeholder")
+        check_english_assets(en, text)
+
+    for zh in zh_pages:
+        if zh.exists() and PLACEHOLDER.search(zh.read_text(encoding="utf-8")):
+            fail(f"{relative(zh)}: contains a translation placeholder")
 
     for page in sorted(DOCS.rglob("*.md")):
         check_links(page, page.read_text(encoding="utf-8"))
@@ -185,7 +219,12 @@ def main() -> int:
             print(f"  - {error}")
         return 1
 
-    print(f"i18n check PASSED: {len(EXPECTED_PAGES)} logical pages, bilingual pairs complete.")
+    print(
+        "i18n check PASSED: "
+        f"{len(EXPECTED_PAIRS)} bilingual pairs, "
+        f"{len(EXPECTED_ZH_ONLY)} Chinese-only pages, "
+        f"{len(EXPECTED_EN_ONLY)} English-only pages."
+    )
     return 0
 
 
