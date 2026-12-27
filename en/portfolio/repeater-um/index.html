@@ -1,0 +1,1588 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Jiaying Li's personal site: technical writing portfolio and learning notes.">
+      
+      
+      
+        <link rel="canonical" href="https://jiaying-gh.github.io/markdown-notes/en/portfolio/repeater-um/">
+      
+      
+        <link rel="prev" href="../../">
+      
+      
+        <link rel="next" href="../web%20client-UM/">
+      
+      
+        
+          <link rel="alternate" href="/markdown-notes/" hreflang="zh">
+        
+          <link rel="alternate" href="./" hreflang="en">
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Repeater User Manual - Jiaying Li</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/custom.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  
+
+
+  
+  
+
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-4TV7P06J8L"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-4TV7P06J8L",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-4TV7P06J8L",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+  
+    <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
+  
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#product-layout" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../" title="Jiaying Li" class="md-header__button md-logo" aria-label="Jiaying Li" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Jiaying Li
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Repeater User Manual
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="/markdown-notes/" hreflang="zh" class="md-select__link">
+              中文
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../" title="Jiaying Li" class="md-nav__button md-logo" aria-label="Jiaying Li" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Jiaying Li
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Portfolio
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Portfolio
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Repeater User Manual
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Repeater User Manual
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#main-unit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Main Unit
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#power-adapter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Power Adapter
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#remote-speaker-microphone" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Remote Speaker Microphone
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../web%20client-UM/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web Client User Manual
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../illustrations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Document Illustrations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../resume/resume/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resume
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Notes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Notes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../notes/markdown-syntax-basic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Markdown Basics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../notes/markdown-syntax-extended/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Markdown Extended Syntax
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../notes/mkdocs-faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MkDocs FAQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../notes/rest-vs-rpc-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    REST vs RPC API Documentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#main-unit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Main Unit
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#power-adapter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Power Adapter
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#remote-speaker-microphone" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Remote Speaker Microphone
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="product-layout">Product Layout</h1>
+<h2 id="main-unit">Main Unit</h2>
+<table>
+<thead>
+<tr>
+<th>No.</th>
+<th>Part Name</th>
+<th>No.</th>
+<th>Part Name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Power On-Off Key</td>
+<td>5</td>
+<td>RF Antenna Connector</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Palm Microphone Port</td>
+<td>6</td>
+<td>LED Indicator</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Power Inlet</td>
+<td>7</td>
+<td>Battery</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Ethernet Port</td>
+<td>8</td>
+<td>Battery Latch</td>
+</tr>
+</tbody>
+</table>
+<h2 id="power-adapter">Power Adapter</h2>
+<table>
+<thead>
+<tr>
+<th>No.</th>
+<th>Part Name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>DC Output, used to connect to the power inlet on the main unit</td>
+</tr>
+<tr>
+<td>2</td>
+<td>AC Input, used to connect to the AC power socket</td>
+</tr>
+</tbody>
+</table>
+<h2 id="remote-speaker-microphone">Remote Speaker Microphone</h2>
+<table>
+<thead>
+<tr>
+<th>No.</th>
+<th>Part Name</th>
+<th>No.</th>
+<th>Part Name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>PTT Key</td>
+<td>8</td>
+<td>OK/Menu Key</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Emergency Key</td>
+<td>9</td>
+<td>Back/End Key</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Power On-Off Key</td>
+<td>10</td>
+<td>Speaker</td>
+</tr>
+<tr>
+<td>4</td>
+<td>LED Indicator</td>
+<td>11</td>
+<td>Answer Key</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Microphone</td>
+<td>12</td>
+<td>Up Key</td>
+</tr>
+<tr>
+<td>6</td>
+<td>OLED Display</td>
+<td>13</td>
+<td>Connector</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Down Key</td>
+<td>14</td>
+<td>Connector Knob</td>
+</tr>
+</tbody>
+</table>
+<h1 id="before-use">Before Use</h1>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Figures in this manual are only for reference.</p>
+</div>
+<h2 id="attach-the-battery">Attach the Battery</h2>
+<ol>
+<li>
+<p>Align the battery with the main unit, and then push the battery upwards firmly.</p>
+</li>
+<li>
+<p>Push the battery to the right until you hear a click.</p>
+</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>To remove the battery, do as follows:</p>
+<ol>
+<li>
+<p>Press the battery latch upwards and hold it.</p>
+</li>
+<li>
+<p>Pull the battery to the left.</p>
+</li>
+<li>
+<p>Pull down the battery.</p>
+</li>
+</ol>
+</div>
+<h2 id="charge-the-battery">Charge the Battery</h2>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Use the approved power adapter to charge the battery.
+Read the Safety Information Booklet before charging.</p>
+</div>
+<p>You can charge the battery separately with the power adapter, or charge the product with the battery attached after turning off the product.</p>
+<ol>
+<li>
+<p>Connect the DC output of the power adapter to the power inlet of the battery or the main unit.</p>
+</li>
+<li>
+<p>Connect the power adapter to a power socket.</p>
+</li>
+<li>
+<p>Observe the battery level indicator on the battery to check the charging status.</p>
+<p>Each LED represents 20% of the battery capacity.</p>
+</li>
+</ol>
+<h2 id="optional-attach-the-sim-and-tf-cards">(Optional) Attach the SIM and TF Cards</h2>
+<p>A SIM card is required if you want to repeat voice services or make a voice call via the public network. A TF card is required if you want to make an encrypted call.</p>
+<p>The SIM and TF cards are installed at the bottom of the main unit.</p>
+<h2 id="attach-the-antenna">Attach the Antenna</h2>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Ensure that the antenna is of the correct frequency range. You can use a suction cup as per needs.
+Ensure that the antenna is properly installed before turning on the product.</p>
+</div>
+<p>Put the antenna on the antenna connector on the main unit, and then rotate the antenna clockwise till hand tight.</p>
+<h2 id="attach-the-remote-speaker-microphone">Attach the Remote Speaker Microphone</h2>
+<p>Insert the remote speaker microphone to the palm microphone connector of the main unit.</p>
+<h2 id="optional-mount-the-main-unit-onto-the-backpack">(Optional) Mount the Main Unit onto the Backpack</h2>
+<p>The backpack is optional. To mount the main unit onto the backpack, do as follows:</p>
+<ol>
+<li>
+<p>Adhere three spacers to the three corners on a backplate and tighten the pegs to the backplate with three M3 screws.</p>
+</li>
+<li>
+<p>Fix the backplate to the back of the main unit with three M4 screws.</p>
+</li>
+<li>
+<p>Mount the three pegs on the back of the main unit to the three mountings holes on the backpack.</p>
+</li>
+<li>
+<p>Adjust the binding straps of the backpack to tighten the main unit.</p>
+</li>
+<li>
+<p>Attach the remote speaker microphone to the shoulder strap as per needs.</p>
+</li>
+</ol>
+<h1 id="basic-operations">Basic Operations</h1>
+<h2 id="turn-on-the-product">Turn On the Product</h2>
+<p>To turn on the product, do either of the following:</p>
+<ul>
+<li>
+<p>Press and hold the <strong>Power On-Off</strong> key on the main unit for one second. The POWER indicator glows red and the RUN indicator flashes green.</p>
+</li>
+<li>
+<p>Press and hold the <strong>Power On-Off</strong> key on the remote speaker microphone for three seconds until the main interface appears on the OLED display.</p>
+</li>
+</ul>
+<h2 id="turn-off-the-product">Turn Off the Product</h2>
+<p>To turn off the product, do either of the following:</p>
+<ul>
+<li>
+<p>Press and hold the <strong>Power On-Off</strong> key on the main unit for three seconds.</p>
+</li>
+<li>
+<p>Press and hold the <strong>Power On-Off</strong> key on the remote speaker microphone for three seconds until the OLED display is off.</p>
+</li>
+</ul>
+<h2 id="lockunlock-the-keypad-of-the-remote-speaker-microphone">Lock/Unlock the Keypad of the Remote Speaker Microphone</h2>
+<p>If you do not operate the remote speaker microphone for five seconds, its keypad will be automatically locked and will appear on the OLED display.</p>
+<p>To unlock the keypad, press and then .</p>
+<h2 id="switch-the-channel">Switch the Channel</h2>
+<p>On the remote speaker microphone, press or to switch the channel.</p>
+<p>You can press the <strong>PTT</strong> key to initiate a call on the current channel.</p>
+<h2 id="adjust-the-volume">Adjust the Volume</h2>
+<ol>
+<li>
+<p>On the remote speaker microphone, press .</p>
+</li>
+<li>
+<p>Press or to select <strong>Settings</strong>, and then press .</p>
+</li>
+<li>
+<p>Press or to select <strong>Volume</strong>, and then press .</p>
+</li>
+<li>
+<p>Press to decrease the volume or to increase the volume.</p>
+</li>
+</ol>
+<h2 id="check-the-battery-level">Check the Battery Level</h2>
+<p>To check the battery level, do either of the following:</p>
+<ul>
+<li>
+<p>Through the icon on the OLED display</p>
+<p>The icon on the OLED display of the remote speaker microphone indicates remaining battery level. If the icon appears, it indicates low battery power. In this case, recharge or replace the battery.</p>
+</li>
+<li>
+<p>Through the <strong>Battery Level Check</strong> key</p>
+<p>Tap the <strong>Battery Level Check</strong> key on the battery to know the remaining battery level. Each LED represents 20% of the battery capacity. If all the LED indicators on the battery are off, it means the battery is exhausted or faulty.</p>
+</li>
+</ul>
+<h1 id="status-indicators">Status Indicators</h1>
+<h2 id="icons-on-oled-display-of-the-remote-speaker-microphone">Icons on OLED Display of the Remote Speaker Microphone</h2>
+<p>The following table describes the connotations of icons on the OLED display of the remote speaker microphone.</p>
+<table>
+<thead>
+<tr>
+<th>Icon</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td>The remote speaker microphone is working on RF path 1.</td>
+</tr>
+<tr>
+<td></td>
+<td>The remote speaker microphone is working on RF path 2.</td>
+</tr>
+<tr>
+<td></td>
+<td>The SIM card is not installed.</td>
+</tr>
+<tr>
+<td></td>
+<td>There is no public network signal.</td>
+</tr>
+<tr>
+<td></td>
+<td>More bars indicate stronger public network signal.</td>
+</tr>
+<tr>
+<td></td>
+<td>Voice channel over the public network is being established.</td>
+</tr>
+<tr>
+<td></td>
+<td>The product is receiving a voice call over the public network.</td>
+</tr>
+<tr>
+<td></td>
+<td>The product is initiating a voice call over the public network.</td>
+</tr>
+<tr>
+<td></td>
+<td>The current TX power is low.</td>
+</tr>
+<tr>
+<td></td>
+<td>The current TX power is medium.</td>
+</tr>
+<tr>
+<td></td>
+<td>The current TX power is high.</td>
+</tr>
+<tr>
+<td></td>
+<td>The GPS service is enabled, but no valid positioning data has been received.</td>
+</tr>
+<tr>
+<td></td>
+<td>The GPS service is enabled, and valid positioning data has been received.</td>
+</tr>
+<tr>
+<td></td>
+<td>The WLAN is connected.</td>
+</tr>
+<tr>
+<td></td>
+<td>The product receives an alarm message.</td>
+</tr>
+<tr>
+<td></td>
+<td>The product is forbidden to transmit under low battery power. Charge or replace the battery.</td>
+</tr>
+<tr>
+<td></td>
+<td>More bars indicate more remaining battery power.</td>
+</tr>
+<tr>
+<td></td>
+<td>It indicates the current channel number.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="indicators-on-the-main-unit">Indicators on the Main Unit</h2>
+<table>
+<thead>
+<tr>
+<th>LED Indicator</th>
+<th>Status</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PWR</td>
+<td>Glows red</td>
+<td>The product is supplied with power normally.</td>
+</tr>
+<tr>
+<td>RUN</td>
+<td>Flashes green</td>
+<td>The product is operating normally.</td>
+</tr>
+<tr>
+<td></td>
+<td>Flashes orange</td>
+<td>The product is operating normally and is connected to the SmartOne Dispatch.</td>
+</tr>
+<tr>
+<td>CH1</td>
+<td>Off</td>
+<td>CH1 is idle.</td>
+</tr>
+<tr>
+<td></td>
+<td>Glows red</td>
+<td>The speaker is transmitting on CH1.</td>
+</tr>
+<tr>
+<td></td>
+<td>Glows green</td>
+<td>The product is repeating voice on CH1.</td>
+</tr>
+<tr>
+<td>CH2</td>
+<td>Off</td>
+<td>CH2 is idle.</td>
+</tr>
+<tr>
+<td></td>
+<td>Glows red</td>
+<td>The speaker is transmitting on CH2.</td>
+</tr>
+<tr>
+<td></td>
+<td>Glows green</td>
+<td>The product is repeating voice on CH2.</td>
+</tr>
+</tbody>
+</table>
+<h1 id="call-services">Call Services</h1>
+<p>Before making a call, connect the remote speaker microphone to the main unit and ensure that the call number is already configured in the product Standalone Network Management System and written into the main unit.</p>
+<h2 id="initiate-a-call-over-the-pmr-network">Initiate a Call over the PMR Network</h2>
+<h5 id="prerequisite">Prerequisite</h5>
+<p>In the product Standalone Network Management System, you have configured private number, group number, and all call number, and written them into the product.</p>
+<h5 id="procedure">Procedure</h5>
+<p>To make a call to a private contact, group contact, or an all call contact, do as follows:</p>
+<ol>
+<li>
+<p>On the remote speaker microphone, press .</p>
+</li>
+<li>
+<p>Press or to select <strong>Contacts</strong>, and then press .</p>
+</li>
+<li>
+<p>Press or to select a contact.</p>
+</li>
+<li>
+<p>Press the <strong>PTT</strong> key.</p>
+</li>
+</ol>
+<h2 id="initiate-a-call-over-the-public-network">Initiate a Call over the Public Network</h2>
+<p>To make a call over the public network, do either of the following:</p>
+<ul>
+<li>
+<p>Through manual dialing</p>
+<ol>
+<li>
+<p>On the remote speaker microphone, press .</p>
+</li>
+<li>
+<p>Press or to select <strong>Recent Calls</strong>, and then press .</p>
+</li>
+<li>
+<p>Press or to select <strong>Manual Dial</strong>, and then press to enter the call number.</p>
+</li>
+<li>
+<p>Press or to select the number, and then press .</p>
+</li>
+<li>
+<p>Press to confirm the call number.</p>
+</li>
+<li>
+<p>Press to initiate the call.</p>
+</li>
+</ol>
+</li>
+<li>
+<p>Through the contact list</p>
+<ol>
+<li>
+<p>In the product Standalone Network Management System, configure the call number and write it into the product.</p>
+</li>
+<li>
+<p>On the remote speaker microphone, press .</p>
+</li>
+<li>
+<p>Press or to select <strong>Telephone Book</strong>, and then press .</p>
+</li>
+<li>
+<p>Press or to select the call number.</p>
+</li>
+<li>
+<p>Press to confirm the call number.</p>
+</li>
+<li>
+<p>Press to initiate the call.</p>
+</li>
+</ol>
+</li>
+</ul>
+<h2 id="answer-a-call">Answer a Call</h2>
+<p>You can answer the call without any operation.</p>
+<h2 id="end-a-call">End a Call</h2>
+<p>Press and then to end the call.</p>
+<h1 id="advanced-operations">Advanced Operations</h1>
+<h2 id="view-the-call-logs">View the Call Logs</h2>
+<p>To view the call logs, do as follows:</p>
+<ol>
+<li>
+<p>On the remote speaker microphone, press .</p>
+</li>
+<li>
+<p>Press or to select <strong>Recent Calls</strong>, and then press .</p>
+</li>
+<li>
+<p>Press or to select <strong>Incoming Call</strong> or <strong>Outgoing Call</strong>, and then press .</p>
+</li>
+<li>
+<p>Press or to view the call logs.</p>
+</li>
+</ol>
+<h2 id="basic-settings">Basic Settings</h2>
+<h3 id="select-a-power-level">Select a Power Level</h3>
+<p>The product can operate in low, medium, or high power mode. You are advised to select high TX power when the signal is weak. To select a power level, do as follows:</p>
+<ol>
+<li>
+<p>On the remote speaker microphone, press .</p>
+</li>
+<li>
+<p>Press or to select <strong>Settings</strong>, and then press .</p>
+</li>
+<li>
+<p>Press or to select <strong>Power</strong>, and then press .</p>
+</li>
+<li>
+<p>Press or to select <strong>Low</strong>, <strong>Medium</strong>, or <strong>High</strong>.</p>
+</li>
+</ol>
+<h3 id="select-a-zone">Select a Zone</h3>
+<p>A zone is a group of channels within the same operational area. To select a zone, do either of the following:</p>
+<ul>
+<li>
+<p>Through the <strong>Settings</strong> menu</p>
+<ol>
+<li>
+<p>On the remote speaker microphone, press .</p>
+</li>
+<li>
+<p>Press or to select <strong>Settings</strong>, and then press .</p>
+</li>
+<li>
+<p>Press or to select <strong>Zone Select</strong>.</p>
+</li>
+</ol>
+</li>
+<li>
+<p>Through the key</p>
+<p>On the remote speaker microphone, press twice continuously to switch a zone.</p>
+</li>
+</ul>
+<h3 id="set-a-squelch-level">Set a Squelch Level</h3>
+<p>The squelch level defines the signal strength required for the received signals. It can be set to low, medium, and high. To set a squelch level, do as follows:</p>
+<ol>
+<li>
+<p>On the remote speaker microphone, press .</p>
+</li>
+<li>
+<p>Press or to select <strong>Settings</strong>, and then press .</p>
+</li>
+<li>
+<p>Press or to select <strong>Squelch</strong>, and then press .</p>
+</li>
+<li>
+<p>Press or to select <strong>Low</strong>, <strong>Medium</strong>, or <strong>High</strong>.</p>
+</li>
+</ol>
+<h3 id="view-the-location-information">View the Location Information</h3>
+<p>To query the geographic information of the product, do as follows:</p>
+<ol>
+<li>
+<p>On the remote speaker microphone, press .</p>
+</li>
+<li>
+<p>Press or to select <strong>Settings</strong>, and then press .</p>
+</li>
+<li>
+<p>Press or to select <strong>Location</strong>, and then press .</p>
+</li>
+</ol>
+<h3 id="view-information-of-a-neighbor-e-pack200">View Information of a Neighbor E-pack200</h3>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Ensure that the Neighbor Query feature is enabled for the current E-pack200 in the product Standalone Network Management System.</p>
+</div>
+<p>To query the device ID and RSSI of a neighbor E-pack200, do as follows:</p>
+<ol>
+<li>
+<p>On the remote speaker microphone, press .</p>
+</li>
+<li>
+<p>Press or to select <strong>Settings</strong>, and then press .</p>
+</li>
+<li>
+<p>Press or to select <strong>Neighbor</strong>, and then press .</p>
+</li>
+<li>
+<p>Press or to view the information of a neighbor E-pack200.</p>
+</li>
+</ol>
+<h3 id="turn-on-or-off-the-wlan">Turn On or Off the WLAN</h3>
+<p>After the product is connected to the WLAN network, you can access the Internet or share media files with other devices. To turn on or off the WLAN, do as follows:</p>
+<ol>
+<li>
+<p>On the remote speaker microphone, press .</p>
+</li>
+<li>
+<p>Press or to select <strong>Settings</strong>, and then press .</p>
+</li>
+<li>
+<p>Press or to select <strong>WLAN</strong>, and then press .</p>
+</li>
+<li>
+<p>Press or to turn on or off the WLAN.</p>
+</li>
+</ol>
+<h3 id="set-the-system-language">Set the System Language</h3>
+<p>The system supports Chinese and English.</p>
+<p>To set the system language, do as follows:</p>
+<ol>
+<li>
+<p>On the remote speaker microphone, press .</p>
+</li>
+<li>
+<p>Press or to select <strong>Settings</strong>, and then press .</p>
+</li>
+<li>
+<p>Press or to select <strong>Language</strong>, and then press .</p>
+</li>
+<li>
+<p>Press or to select <strong>Chinese</strong> or <strong>English</strong>, and then press .</p>
+</li>
+</ol>
+<h2 id="view-alarms">View Alarms</h2>
+<p>To view alarms of the current E-pack200, do as follows:</p>
+<ol>
+<li>
+<p>On the remote speaker microphone, press .</p>
+</li>
+<li>
+<p>Press or to select <strong>Alarms</strong>, and then press .</p>
+</li>
+<li>
+<p>Press or to view the alarms details.</p>
+</li>
+</ol>
+<h2 id="view-device-information">View Device Information</h2>
+<p>To view the device information, do as follows:</p>
+<ol>
+<li>
+<p>On the remote speaker microphone, press .</p>
+</li>
+<li>
+<p>Press or to select <strong>Device</strong>, and then press .</p>
+</li>
+<li>
+<p>Press or to view the following information about the device.</p>
+</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th></th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Device ID</td>
+<td></td>
+<td>Unique ID of the product.</td>
+</tr>
+<tr>
+<td>Radio ID</td>
+<td></td>
+<td>Call number of the product. Other users can reach the product by calling this number.</td>
+</tr>
+<tr>
+<td>Local IP</td>
+<td></td>
+<td>IP address of the product.<br>Used to program the product or connect to the control center.</td>
+</tr>
+<tr>
+<td>Mobile Info</td>
+<td>Phone Number</td>
+<td>Phone number of the SIM card inserted into the product. A user over the public network can reach the product by calling this number.</td>
+</tr>
+<tr>
+<td></td>
+<td>IMEI</td>
+<td>International Mobile Equipment Identity of the product.</td>
+</tr>
+<tr>
+<td>Version</td>
+<td></td>
+<td>Software version of the product and remote speaker microphone.</td>
+</tr>
+</tbody>
+</table>
+<h1 id="troubleshooting">Troubleshooting</h1>
+<table>
+<thead>
+<tr>
+<th>Phenomena</th>
+<th>Possible Cause</th>
+<th>Solution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The device cannot be turned on.</td>
+<td>The battery may be attached improperly.</td>
+<td>Remove and reattach the battery.</td>
+</tr>
+<tr>
+<td></td>
+<td>The battery power may be low.</td>
+<td>Check the battery status. If the battery is exhausted, recharge it or connect the device to the external power supply.</td>
+</tr>
+<tr>
+<td>E-pack200 devices fail to communicate with each other.</td>
+<td>The TX and RX frequencies of the product device may be inconsistent with those of other devices.</td>
+<td>Change the frequency settings.</td>
+</tr>
+<tr>
+<td></td>
+<td>The product device may be subject to strong interference.</td>
+<td>Stay away from the interference source, or change the channel or frequency settings.</td>
+</tr>
+<tr>
+<td></td>
+<td>Other E-pack200 devices may be out of the signal coverage of the current E-pack200.</td>
+<td>Ensure that other devices are within its signal coverage.</td>
+</tr>
+<tr>
+<td></td>
+<td>The antenna may be improperly connected.</td>
+<td>Reconnect the antenna.</td>
+</tr>
+<tr>
+<td>Call distance is short and voice is unclear.</td>
+<td>The cable may be damaged, which may cause leakage of signal energy.</td>
+<td>Check the cable and replace it if necessary.</td>
+</tr>
+<tr>
+<td></td>
+<td>The cable connector to the antenna interface may be loose or detached.</td>
+<td>Tighten the connector, or replace the connector if necessary.</td>
+</tr>
+<tr>
+<td></td>
+<td>The TX power may be too low.</td>
+<td>Set the TX power level to "High".</td>
+</tr>
+<tr>
+<td></td>
+<td>The cable may be damaged internally.</td>
+<td>Replace the cable.</td>
+</tr>
+<tr>
+<td></td>
+<td>The product device may be subject to strong interference.</td>
+<td>Stay away from the interference source, or change the channel or frequency settings.</td>
+</tr>
+<tr>
+<td>During a call with mobile phones over GSM, the product and connected terminals cannot get the talk permit.</td>
+<td>The product supports half-duplex calls only.<br>When the microphone on the mobile phone is on, the system identifies the call as a full-duplex call.</td>
+<td>Mute the microphone on the mobile phone.</td>
+</tr>
+</tbody>
+</table>
+<p>If the above solutions cannot fix your problems, or you may have some other queries, please contact us or your local dealer for more technical support.</p>
+<h1 id="care-and-cleaning">Care and Cleaning</h1>
+<p>To guarantee optimal performance as well as a long service life of the device, follow the tips below.</p>
+<h2 id="product-care">Product Care</h2>
+<ul>
+<li>
+<p>Do not pierce or scrape the device.</p>
+</li>
+<li>
+<p>Keep the device away from substances that can corrode its circuitry.</p>
+</li>
+</ul>
+<h2 id="product-cleaning">Product Cleaning</h2>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Turn off the device and disconnect the power cable before cleaning.</p>
+</div>
+<ul>
+<li>
+<p>Clean up the dust and fine particles on the device surface with a clean and dry lint-free cloth or a brush regularly.</p>
+</li>
+<li>
+<p>Use a non-woven cloth with neutral cleanser to clean the device after long-time use. Do not use chemical preparations such as stain removers, alcohol, sprays, or oil preparations, so as to avoid potential damage to the surface</p>
+</li>
+<li>
+<p>Make sure that the device is completely dry before use.</p>
+</li>
+</ul>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.top", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../../javascripts/i18n-preference.js"></script>
+      
+    
+  </body>
+</html>

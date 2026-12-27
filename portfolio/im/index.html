@@ -1,0 +1,1359 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="李佳盈的个人网站：技术写作作品集与学习笔记。">
+      
+      
+      
+        <link rel="canonical" href="https://jiaying-gh.github.io/markdown-notes/portfolio/im/">
+      
+      
+        <link rel="prev" href="../..">
+      
+      
+        <link rel="next" href="../madcap%20flare-operation-guide/">
+      
+      
+        
+          <link rel="alternate" href="./" hreflang="zh">
+        
+          <link rel="alternate" href="/markdown-notes/en/" hreflang="en">
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>基站安装文档 - 李佳盈</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/custom.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  
+
+
+  
+  
+
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-4TV7P06J8L"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-4TV7P06J8L",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-4TV7P06J8L",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+  
+    <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
+  
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#_1" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../.." title="李佳盈" class="md-header__button md-logo" aria-label="李佳盈" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            李佳盈
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              基站安装文档
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="选择当前语言">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="zh" class="md-select__link">
+              中文
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="/markdown-notes/en/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="李佳盈" class="md-nav__button md-logo" aria-label="李佳盈" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    李佳盈
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    个人简介
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    作品集
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    作品集
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    基站安装文档
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    基站安装文档
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        文档目的
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        目标读者
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../madcap%20flare-operation-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    写作软件入门指南
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../madcap-flare-operation-guide-pdf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MadCap Flare 操作指南（PDF）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../illustrations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    文档插图
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../resume/resume/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    简历
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    学习笔记
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    学习笔记
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../notes/markdown-syntax-basic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Markdown 基础语法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../notes/markdown-syntax-extended/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Markdown 扩展语法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../notes/mkdocs-faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MkDocs FAQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../notes/rest-vs-rpc-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    REST vs RPC API 文档
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        文档目的
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        目标读者
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p>因脱敏需要，本文档架构已在实际文档的基础上删减，部分信息已做模糊处理。</p>
+<h1 id="_1">文档说明</h1>
+<p>本章主要介绍如何使用本文档。  </p>
+<h3 id="_2"><strong>文档目的</strong></h3>
+<p>本文档主要介绍基站的安装步骤、场地要求及安全规范。</p>
+<h3 id="_3"><strong>目标读者</strong></h3>
+<p>本文档的目标读者为以下人员：</p>
+<ul>
+<li>
+<p>现场安装人员</p>
+</li>
+<li>
+<p>现场电气工程师</p>
+</li>
+<li>
+<p>现场调试人员</p>
+</li>
+</ul>
+<p>以上人员须仔细阅读并充分理解本文档及相关附属文档。</p>
+<h1 id="_4">安全规范</h1>
+<p>本章介绍基站的安全操作规范。</p>
+<h3 id="_5"><strong>合规使用</strong></h3>
+<p>基站用于实现终端用户间的无线通信，提供语音交换和数据传输业务。</p>
+<p>产品使用过程中，用户须：</p>
+<ul>
+<li>
+<p>遵守文内描述的安全规范。</p>
+</li>
+<li>
+<p>定期执行维护任务。</p>
+</li>
+<li>
+<p>遵守其他各类安全规范，包括但不限于通用性、所在国或所在地区安全规范。</p>
+</li>
+</ul>
+<p>如违规使用本产品（包括但不限于如下所述），产品受损或产品导致的损坏将由操作人员负责。</p>
+<ul>
+<li>
+<p>违反文内要求或安全须知。</p>
+</li>
+<li>
+<p>未经我司许可擅自改动产品。</p>
+</li>
+<li>
+<p>擅自使用非标配零部件。</p>
+</li>
+</ul>
+<h3 id="_6"><strong>安全措施</strong></h3>
+<p>请严格遵守以下安全措施：</p>
+<ul>
+<li>
+<p>如使用扩展线缆或复式插座，务必定期检查其状况。</p>
+</li>
+<li>
+<p>更换电路控制零件（如电源开关或断路器）后，务必进行安全检查。比如外观、接地负载、漏电阻、漏电流及功能测试）。</p>
+</li>
+<li>
+<p>遵守操作步骤中特别注明的安全要求指示。</p>
+</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">注意</p>
+<p>除文档所规定的安全措施外，务请遵守产品上用于警示潜在危险区域的安全标识。禁止撕毁或更改任何安全标识。</p>
+</div>
+<h3 id="_7"><strong>电磁兼容性</strong></h3>
+<p>产品运行时会产生电磁辐射。从安全角度考虑，孕妇应采取适宜的防护措施。操作人员如佩戴有个人医疗仪器（如心脏起搏器和助听器），也应重视电磁辐射的影响。用户方须评估工作场所可能存在的辐射危害，并设法避免此类危险。</p>
+<h3 id="_8"><strong>安全与责任须知</strong></h3>
+<p>本节列出了产品的安全处置须知。请在产品使用过程中严格遵守下述规定。</p>
+<p><strong>防止跌落风险</strong></p>
+<p>当使用叉车等工具起吊栈板上已拆包的产品时，产品可能发生跌落，造成产品受损或人身伤亡，因而：</p>
+<p>➔ 禁止运输栈板上已拆包的产品。</p>
+<p>➔ 起吊前确认叉车的最大起吊重量。</p>
+<p>➔ 叉车的叉长必须大于栈板长度，以免损坏栈板或产品。</p>
+<p><strong>防止倾翻风险</strong></p>
+<p>如运输不慎，则可能导致产品发生倾翻，造成产品受损或人身伤亡。请务必：</p>
+<p>➔ 佩戴安全防护手套。</p>
+<p>➔ 对产品采取防倾翻措施，如使用紧固装置或侧面支撑。</p>
+<p>➔ 避免因不平坦或倾斜造成的晃动。</p>
+<p>➔ 运输过程中，确保机柜柜体竖直放置，无倾斜。</p>
+<p><strong>佩戴防护手套</strong></p>
+<p>产品边角锐利，可能导致人身伤害。</p>
+<p>➔ 操作过程中始终佩戴安全防护手套。</p>
+<p><strong>防止触电风险</strong></p>
+<p>产品运行过程中，内部硬件组件均已通电。如触碰通电组件，则可能发生触电风险，因此：</p>
+<p>➔ 操作机柜前，务请使用电压表预先检查，确保电源已经关闭。</p>
+<p>➔ 请为电源开关配置锁定装置，以防他人不慎接通电源。</p>
+<h1 id="_9">产品介绍</h1>
+<h3 id="_10"><strong>接口</strong></h3>
+<p>下图展示了基站的所有接口，具体介绍请参阅下表。</p>
+<p>表 1：基站接口</p>
+<table>
+<thead>
+<tr>
+<th>接口</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>电源接口</td>
+<td>为基站提供外部电源，支持–60 V DC.</td>
+</tr>
+<tr>
+<td>XXX</td>
+<td>XXX</td>
+</tr>
+<tr>
+<td>XXX</td>
+<td>XXX</td>
+</tr>
+</tbody>
+</table>
+<h3 id="led"><strong>LED 指示灯</strong></h3>
+<p>下图展示了 基站的 LED 指示灯，具体介绍请参阅下表。</p>
+<p>表 2：基站 LED 指示灯</p>
+<table>
+<thead>
+<tr>
+<th>指示灯</th>
+<th>状态</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ALM</td>
+<td>常亮</td>
+<td>出现硬件告警，需更换硬件</td>
+</tr>
+<tr>
+<td>XXX</td>
+<td>XXX</td>
+<td>XXX</td>
+</tr>
+</tbody>
+</table>
+<h1 id="_11">场地要求</h1>
+<p>本章介绍基站的场地要求。为确保本产品的正常使用，请遵守各项要求。</p>
+<h3 id="_12"><strong>安装要求</strong></h3>
+<p>安装基站时，周围预留空间须满足以下要求：</p>
+<ul>
+<li>
+<p>顶部：≥ 500 mm</p>
+</li>
+<li>
+<p>底部：≥ 500 mm</p>
+</li>
+<li>
+<p>左侧和右侧：≥ 200 mm</p>
+</li>
+<li>
+<p>前侧和后侧：≥ 200 mm</p>
+</li>
+<li>
+<p>产品背面固定时，左右侧距离应 ≥ 200 mm，前侧距离应 ≥ 800 mm。</p>
+</li>
+<li>
+<p>产品左侧固定时，前后距离应 ≥ 200 mm，右侧距离应 ≥ 800 mm</p>
+</li>
+<li>
+<p>基站须垂直于地面安装</p>
+</li>
+</ul>
+<h3 id="_13"><strong>环境要求</strong></h3>
+<p>基站的运行环境须满足以下要求：</p>
+<p>表 3：环境要求</p>
+<table>
+<thead>
+<tr>
+<th>运行温度范围</th>
+<th>–20°C 到 +50°C</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>相对湿度</td>
+<td>5% 到 95%（非凝露状态）</td>
+</tr>
+<tr>
+<td>防护等级</td>
+<td>IP67</td>
+</tr>
+<tr>
+<td>海拔范围</td>
+<td>–400 米 到 +2,000 米</td>
+</tr>
+<tr>
+<td>气压范围</td>
+<td>70 到 104 kPa</td>
+</tr>
+<tr>
+<td>存储温度范围</td>
+<td>–35°C 到 +80°C</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_14"><strong>接地要求</strong></h3>
+<p>基站须满足以下接地要求：</p>
+<ul>
+<li>
+<p>基站通电开机前须完成接地。</p>
+</li>
+<li>
+<p>确保地线导线完好无损。</p>
+</li>
+<li>
+<p>地线导线没有正确安装时，请勿操作基站。</p>
+</li>
+<li>
+<p>基站须始终连接保护地。操作基站前，先检查电气连接是否正确，并确保基站已接地。</p>
+</li>
+<li>
+<p>使用直流远供时，若电源线水平长度大于 60 m，需在直流电源线中部增加接地点。</p>
+</li>
+</ul>
+<h3 id="_15"><strong>防雷要求</strong></h3>
+<p>基站须满足以下防雷要求：</p>
+<ul>
+<li>
+<p>机房、基站及基站天线应在避雷针的防护范围内。</p>
+</li>
+<li>
+<p>将基站安装到移动载体上时，应确保接地电阻符合国家或运营商的相关规定，或符合 IEC 62305-3 及国际电信联盟电信标准分局（ITU-T）接地及连接手册中的要求。建议接地电阻不高于 10 ohms。</p>
+</li>
+<li>
+<p>使用本司指定外的电源时，应确保电源输出接口配有电涌保护器（SPD）。SPD 的防护等级参照相应的本地防雷等级规范。</p>
+</li>
+</ul>
+<h3 id="_16"><strong>电源过压保护</strong></h3>
+<p>请确保安装场地的直流电源满足以下要求：</p>
+<ul>
+<li>
+<p>电源电压范围为 –40 V DC 到 –60 V DC。</p>
+</li>
+<li>
+<p>电源必须连至接地系统。</p>
+</li>
+<li>
+<p>采取适当的安全措施，防止供电电路出现过压的情况。</p>
+</li>
+<li>
+<p>每个基站单元必须配备包含适当规格保险丝的供电电缆。</p>
+</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">标准和指令</p>
+<p>有关过压保护的安全措施，请参阅 ETSI TR 100 283 标准。
+安装过程中请遵守所在国的相关法律法规。</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">接地和过压系统安装、调试和维护</p>
+<p>除非合同明确规定，用户方应负责接地和过压系统的安装、调试和维护。建议根据专家的要求采取适当的安全措施。</p>
+</div>
+<p>所有馈线必须根据实际情况进行走线或固定以确保：</p>
+<ul>
+<li>
+<p>设备运行不受影响。</p>
+</li>
+<li>
+<p>操作人员不会被绊倒。</p>
+</li>
+<li>
+<p>达到要求的最小间隙.</p>
+</li>
+<li>
+<p>符合制造商对线缆和连接器的要求，必要时请联系制造商获取相关要求。</p>
+</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">预留线缆长度</p>
+<p>预留线缆长度取决于机房中相关机柜及接头的位置。若维护时需移动机柜，禁止拉伸线缆。建议预留线缆长度至少为 1.5 m。</p>
+</div>
+<h3 id="_17"><strong>电源线规格</strong></h3>
+<p>为正常运行本产品，电源线需满足以下需求：</p>
+<p>表 4：电源线要求</p>
+<table>
+<thead>
+<tr>
+<th>数量</th>
+<th>每个单元一根电源线。</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>长度（推荐）</td>
+<td>具体根据安装现场而定，默认长度为 3 m。</td>
+</tr>
+<tr>
+<td>线径（推荐）</td>
+<td>1.5 mm2</td>
+</tr>
+</tbody>
+</table>
+<p>电源线连接器可供线径最大为 4 mm2的电源线使用。</p>
+<div class="admonition note">
+<p class="admonition-title">电源线长度与线径</p>
+<p>使用非标配电源，或使用直流远供时，需考虑电源线的线长与线径，并确保基站的电压满足需求。</p>
+</div>
+<h3 id="_18"><strong>电源要求</strong></h3>
+<p>请使用标配专用电源线接入供电电源。有关电源供电电压、设备功耗及所需接口数量，请参阅 表 6：电源、 表 7：功耗、 表 8：单基站所需电源接口数量。</p>
+<p>基站同时还配有专用接地口用于接地。</p>
+<p>表 6：电源</p>
+<table>
+<thead>
+<tr>
+<th>电压</th>
+<th>–48 VDC（电压范围：–40 VDC 到 –60 VDC）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>表 7：功耗</p>
+<table>
+<thead>
+<tr>
+<th>典型功耗</th>
+<th>基站 400：340 W<br>基站 800：<br>340 W（2 x 40 W）<br>370 W（4 x 25 W）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>下表根据现场供电情况列出了电源接口的需求数量。</p>
+<p>表 8：单基站所需电源接口数量</p>
+<table>
+<thead>
+<tr>
+<th>电源</th>
+<th>数量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>直流电源</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>以下章节将介绍对电气系统的要求：</p>
+<p>为确保本产品正常运行，必须满足以下直流电源的要求：</p>
+<h3 id="_19"><strong>电源接口（直流）</strong></h3>
+<p>为确保本产品正常运行，使用电源线接入电源并遵守安装现场的安全规范。</p>
+<div class="admonition note">
+<p class="admonition-title">标准和指令</p>
+<p>有关通信设备直流电源的要求，请参阅 ETSI EN 300 132-2 V2.1.2 标准。安装过程中请遵守所在国的相关法律法规。</p>
+</div>
+<p>为了控制电压波动和避免电源故障，建议使用不间断电源（UPS）。</p>
+<p>当电压不稳或主电源故障时，UPS 可保证供电不中断。UPS 的具体规格取决于续电时长和安全范围内的功率消耗。</p>
+<p>当确定 UPS 与本产品间连接的线径时，请确保该连接线的电压损失为最低，否则，UPS 的续电时长可能无法达到期望结果。请注意，UPS 也可能出现无法持续供电的情况，例如当 UPS 放电保护门限值和连接线电压损失之和小于本产品采用电池供电时的低电压门限值。</p>
+<div class="admonition note">
+<p class="admonition-title">用户方责任</p>
+<p>我们建议使用 UPS。用户方则应负责其正确安装和正常运行。</p>
+</div>
+<p>使用UPS时，应使用低压断路器，以防止因过度放电而损坏电池。通常，低压断路器是UPS的一部分，可进行相应配置。或安装并配置专用设备，以避免电源电压低于规定的电压范围。</p>
+<h1 id="_20">安装与调试</h1>
+<p>本章介绍安装基站的注意事项、准备工作及操作步骤。</p>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>参阅章节</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>安装基站</td>
+<td></td>
+</tr>
+<tr>
+<td>接地</td>
+<td></td>
+</tr>
+<tr>
+<td>接线</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="_21"><strong>工具和辅材</strong></h3>
+<p>下表列出了基站安装和调试过程所需的工具和辅材。</p>
+<p>表 9：安装/调试的工具和辅材</p>
+<table>
+<thead>
+<tr>
+<th>常规工具</th>
+<th>十字螺丝刀、一字螺丝刀、活动扳手、内六角扳手、十字批力矩螺丝刀、两用扳手、橡胶锤和力矩套筒</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>安全工具</td>
+<td>防静电腕带或防静电手套、安全带、头盔、安全绳和防滑手套</td>
+</tr>
+<tr>
+<td>线缆工具</td>
+<td>剥线钳、压线钳和剪线钳</td>
+</tr>
+<tr>
+<td>测量工具</td>
+<td>万用表、卷尺、水平尺</td>
+</tr>
+<tr>
+<td>辅助工具</td>
+<td>定滑轮、人字梯、记号笔、冲击钻、绝缘胶带、防紫外线扎带、标签、螺丝组件、膨胀螺钉组件、美工刀、热风枪和防水胶带</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_22"><strong>安装基站</strong></h3>
+<p>您可将基站安装到抱杆上。</p>
+<p>本小节介绍如何将基站安装到机柜。</p>
+<div class="admonition note">
+<p class="admonition-title">锁紧扭力</p>
+<p>锁紧 M6 螺钉时，推荐扭力为 4 Nm。
+锁紧 M10 螺母时，推荐扭力为 25 Nm。极限扭力为 40 Nm。</p>
+</div>
+<p><strong>机柜安装</strong></p>
+<p><strong>准备工作</strong></p>
+<ul>
+<li>
+<p>所有螺钉、支架已准备好。</p>
+</li>
+<li>
+<p>确定机柜安装位置，保证四周空间符合安装要求。</p>
+</li>
+</ul>
+<p><strong>安装步骤</strong></p>
+<ol>
+<li>
+<p>将支架 1 的螺钉孔位与基站外壳上预留的螺钉孔位对齐，并使用 4 个 M6 螺钉将支架锁紧。</p>
+</li>
+<li>
+<p>将支架 2 的螺钉孔位与选定的机柜位置螺钉孔位对齐，并使用 4 个 M6 螺钉锁紧。</p>
+</li>
+<li>
+<p>将基站固定到固定支架，并使用 2 个 M6 螺钉锁紧。</p>
+</li>
+</ol>
+<p>成功将基站安装到机柜。</p>
+<h3 id="_23"><strong>接地</strong></h3>
+<p>基站通电开机前须完成良好接地，再进行后续操作。</p>
+<p><strong>接地</strong></p>
+<p><strong>准备工作：</strong></p>
+<ul>
+<li>接地线已压接完毕，端部已安装 OT 端子。</li>
+</ul>
+<p><strong>接地步骤：</strong></p>
+<ol>
+<li>
+<p>拧松并取下基站接地点的螺钉。</p>
+</li>
+<li>
+<p>将接地线一端的 OT 端子与基站接地点对齐，拧紧螺钉。</p>
+</li>
+<li>
+<p>将接地线另一端的 OT 端子连接到接地排。</p>
+</li>
+</ol>
+<p>图 2：接地示意图（以抱杆安装为例）</p>
+<p>成功接地。</p>
+<h1 id="_24">产品维护</h1>
+<p>为确保产品的正常运行，必须定期进行检查和维护。</p>
+<p>基站 基站的设计理念为无人监控稳定运行，但仍需经常进行基站检查。建议定期检查并清理机柜内外的灰尘，以便空气正常流通以及产品有效散热。</p>
+<div class="admonition note">
+<p class="admonition-title">业务限制</p>
+<p>产品维护期间，部分业务功能可能会受影响。具体影响取决于当前维护任务和冗余配置。</p>
+</div>
+<p>硬件组件的运行状态可通过 网络管理系统 进行监控。如需了解 网络管理系统 的更多相关信息，请参阅相关产品资料。</p>
+<h3 id="_25"><strong>维护任务</strong></h3>
+<p>污染物可能阻碍空气流通和散热，从而干扰产品正常运行。因此，请定期执行下表所列的维护任务。</p>
+<p>表 10：维护任务</p>
+<table>
+<thead>
+<tr>
+<th>任务</th>
+<th>周期</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>清理散热器</td>
+<td>根据环境条件或是否有掉落物</td>
+</tr>
+<tr>
+<td>连接 GNSS 天线以实现时钟同步（仅适用于非永久性 GNSS 天线连接）</td>
+<td>取决于环境条件及基站型号：<br>400 MHz：根据要求每年或每十年一次<br>800 MHz：每十年一次</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_26"><strong>定期外观检查</strong></h3>
+<p>下表列出了基站维护任务，请定期对基站及各组件进行外观检查。若出现临时情况（如场地迁移导致基站无法正常运行），请立即进行检查。建议记录检查结果。</p>
+<p>周期的确定以基站在指定环境条件下运行为前提，请参阅 第 5 页《表 2：环境要求》。</p>
+<div class="admonition note">
+<p class="admonition-title">提前进行检查</p>
+<p>因具体环境不同，实际维护周期可能更短。</p>
+</div>
+<p>建议记录检查结果。</p>
+<p>表 11：外观检查任务</p>
+<table>
+<thead>
+<tr>
+<th>任务</th>
+<th>周期</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>根据第 4 章 场地要求对现场进行如下检查：<br>接地设施<br>天线<br>GNSS 天线安装位置<br>电源线（如有必要，请更换）<br>基站单元间连接状况（仅适用于多载波情况下）</td>
+<td>每当场地搬迁<br>每年一次</td>
+</tr>
+<tr>
+<td>对基站进行如下检查：<br>运行准备情况（检查运行状态）<br>机柜内外污垢和灰尘（如有必要，请清除）<br>接口触点的污染情况（如有必要，请清理）</td>
+<td>每年一次</td>
+</tr>
+<tr>
+<td>检查外部告警连接线</td>
+<td>每年一次</td>
+</tr>
+<tr>
+<td>检查备用信道机（如有）</td>
+<td>每年一次</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../javascripts/i18n-preference.js"></script>
+      
+    
+  </body>
+</html>
