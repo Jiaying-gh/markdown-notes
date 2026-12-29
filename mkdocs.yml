@@ -4,17 +4,16 @@ site_description: 李佳盈的个人网站：技术写作作品集与学习笔�
 
 nav:
   - 个人简介: index.md
+  - 简历: resume/resume.md
   - 作品集:
       - 基站安装文档: portfolio/im.md
-      - 写作软件入门指南: "portfolio/madcap flare-operation-guide.md"
-      - MadCap Flare 操作指南（PDF）: portfolio/madcap-flare-operation-guide-pdf.md
-  - 文档插图: illustrations.md
-  - 简历: resume/resume.md
+      - MadCap Flare 操作指南: portfolio/madcap-flare-operation-guide-pdf.md
+  - 文档配图: illustrations.md
   - 学习笔记:
+      - API 文档培训: notes/rest-vs-rpc-api.md
       - Markdown 基础语法: notes/markdown-syntax-basic.md
       - Markdown 扩展语法: notes/markdown-syntax-extended.md
-      - MkDocs FAQ: notes/mkdocs-faq.md
-      - REST vs RPC API 文档: notes/rest-vs-rpc-api.md
+      - MkDocs FAQ: notes/mkdocs-faq.md      
 
 theme:
   name: material
@@ -62,16 +61,17 @@ plugins:
           site_description: "Jiaying Li's personal site: technical writing portfolio and learning notes."
           nav:
             - About: index.md
+            - Resume: resume/resume.md
             - Portfolio:
                 - Repeater User Manual: portfolio/repeater-um.md
                 - Web Client User Manual: "portfolio/web client-UM.md"
             - Document Illustrations: illustrations.md
-            - Resume: resume/resume.md
             - Notes:
-                - Markdown Basics: notes/markdown-syntax-basic.md
+                - API Documentation: notes/rest-vs-rpc-api.md
+                - Markdown Basic Syntax: notes/markdown-syntax-basic.md
                 - Markdown Extended Syntax: notes/markdown-syntax-extended.md
                 - MkDocs FAQ: notes/mkdocs-faq.md
-                - REST vs RPC API Documentation: notes/rest-vs-rpc-api.md
+
 
 markdown_extensions:
   - admonition
@@ -90,3 +90,7 @@ markdown_extensions:
   - def_list
   - toc:
       toc_depth: 3
+  - attr_list
+  - pymdown_multimd_table:
+      rowspan: true
+      multiline: true

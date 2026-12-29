@@ -26,11 +26,11 @@
 
 **2026.03 – Present｜Personal Site**
 
-- Built a personal site with MkDocs (https://jiaying-gh.github.io/markdown-notes/).
-- Following the Docs-as-Code principle, wrote Markdown files in VS Code to showcase examples of installation guides and user manuals I delivered, as well as personal notes.
-- Used the Markdown plugin Admonition to extend rendering styles.
-- Managed document versions with Git and automated deployment through GitHub Pages.
-- Introduced Google Analytics to view site visit data.
+- Build a personal site with MkDocs (https://jiaying-gh.github.io/markdown-notes/).
+- Follow the Docs-as-Code principle, create Markdown files with VS Code to showcase examples of installation guides and user manuals I delivered, as well as personal notes.
+- Use the Markdown plugins to extend rendering styles.
+- Manage document versions with Git and automated deployment through GitHub Pages.
+- Introduce Google Analytics to view site visit data.
 
 **2025.10 – 2025.12｜Communications Software Solution Documentation**
 

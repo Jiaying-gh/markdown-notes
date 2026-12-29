@@ -1,3 +1,12 @@
 # Document Illustrations
+The following illustrations are created with Visio.
 
-![Visio diagram of the equipment structure](images/visio.png)
+## **Troubleshooting Flowchart**
+![Troubleshooting Flowchart](images/flowchart.png)
+
+## **System Architecture**
+![System Architecture](images/architecture.png)
+
+## **Product Layout**
+![Product Layout](images/visio.png)
+

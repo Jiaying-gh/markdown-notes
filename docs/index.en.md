@@ -16,7 +16,7 @@ Technical Documentation Engineer / Documentation Development Engineer
 ### **Core Strengths**
 - 5 years of experience in technical writing, familiar with structured writing (DITA) and Docs-as-code practices.  
 - Skilled at using image-processing tools to create illustrations for documentation and improve readability.
-- Adept at cross-team communication and collaboration, with a logical approach and a proactive attitude toward confirming information.
+- Good at cross-team communication and collaboration, committed to producing logical, well-structured documents and proactively verifying information accuracy.
 
 ### **Core Competencies**
 |Area|Tools|
