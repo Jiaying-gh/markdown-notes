@@ -4,17 +4,17 @@
   Put two underlines "_" around the text.  
   
 !!!example Example
-    I _will_ get a good job.
+    I am a _technical writer_.
       
 
 ## Bold  
   Put two asterisks "*" (preferred) or underlines "_" around the text.
 
 !!!example Example
-    I **will** get a good job.
+    A **technical writer** knows what to ask.
 
 !!!note Note
-    If you need to make texts both italic and bold, put two asterisks on the outside to make it more legible. `For example, I **_will_** get a good job.`
+    If you need to make texts both italic and bold, put two asterisks on the outside to make it more legible. 
 
 
 ## Headers  
@@ -22,7 +22,7 @@ Put the same number of hash masks "#" as the size of the header level.
 Six levels are available. 
 
 !!!example Example
-    # Header 1  
+    
     ## Header 2  
     ### Header 3
     #### Header 4
@@ -39,7 +39,7 @@ Put a pair of square brackets "[]" around the link text and a pair of parenthesi
     Do not place a space between the link text and the link, otherwise the square brackets show in the rendered content. 
 
 !!!example Example
-    I will get a good job on [LinkIn](https://www.linkedin.com/).  
+    You can learn about the latest developments in technical communication on [TCWorld magazine](https://www.tcworld.info/).  
 
 ### Reference links  
 Reference links allow you to put links at the end of the Markdown file so as to manage them in a unified way.  
@@ -48,9 +48,9 @@ The link is actually a reference to another place in the file.
 Put a pair of square brackets around the link text and reference text. At the end of the file, copy and paste the reference text with brackets, and then follow the right bracket with a colon and the link.  
     
 !!!example Example
-    I will get a good job on [LinkIn][job website].
+    [I'd rather be writing][tc blog] is a blog about technical writing.
     
-[job website]: https://www.linkedin.com/  
+[tc blog]: https://idratherbewriting.com/  
 
 !!!note Note
     Both types of links are rendered the same way.
