@@ -26,7 +26,7 @@
 
 **2026.03 – Present｜Personal Site**
 
-- Build a personal site with MkDocs (https://jiaying-gh.github.io/markdown-notes/).
+- Build a personal site with MkDocs (https://jiaying-gh.github.io/personal-site/).
 - Follow the Docs-as-Code principle, create Markdown files with VS Code to showcase examples of installation guides and user manuals I delivered, as well as personal notes.
 - Use the Markdown plugins to extend rendering styles.
 - Manage document versions with Git and automated deployment through GitHub Pages.

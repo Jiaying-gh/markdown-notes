@@ -5,7 +5,7 @@ This file is the global index for coding agents working in this repository. The 
 ## Commands
 
 - `pip install -r requirements.txt` — Install the pinned docs toolchain (MkDocs, Material, static-i18n)
-- `mkdocs serve` — Start dev server at http://127.0.0.1:8000 (the site is served under `/markdown-notes/`)
+- `mkdocs serve` — Start dev server at http://127.0.0.1:8000 (the site is served under `/personal-site/`)
 - `mkdocs build` — Regenerate the static site in `site/`
 - `python scripts/check_i18n.py` — Check bilingual pairs, language-specific portfolio pages, leftover Chinese in English prose and local links
 - `mkdocs gh-deploy` — Deploy to `gh-pages` (only when the user explicitly confirms)
@@ -41,7 +41,7 @@ This file is the global index for coding agents working in this repository. The 
 
 ## Internationalization (i18n)
 
-- **Locales:** Simplified Chinese (`zh`) is the default and is built at `/`; English (`en`) is built at `/en/`. `site_url` is `https://jiaying-gh.github.io/markdown-notes/`; use the `/markdown-notes/` sub-path in the browser for both preview and deployment.
+- **Locales:** Simplified Chinese (`zh`) is the default and is built at `/`; English (`en`) is built at `/en/`. `site_url` is `https://jiaying-gh.github.io/personal-site/`; use the `/personal-site/` sub-path in the browser for both preview and deployment.
 - **File naming:** default Chinese pages are unsuffixed (`resume/resume.md`); English counterparts use the same base name plus `.en.md` (`resume/resume.en.md`). English-only pages also use the `.en.md` suffix (`portfolio/app-um.en.md`) and are referenced in English `nav` by their base path (`portfolio/app-um.md`). Chinese-only portfolio pages (`im.md`, `madcap flare-operation-guide.md`) stay unsuffixed.
 - **Navigation differs by locale:** the base `nav` is Chinese-only; the English `nav` override lists all English pages. In Chinese mode `作品集` shows `im.md`, `madcap flare-operation-guide.md` and the PDF page `madcap-flare-operation-guide-pdf.md`; in English mode `Portfolio` shows the entries currently listed in the English `nav` (Repeater and Web Client user manuals). `简历` / `Resume` shows only the current locale's resume.
 - **Edit both languages:** every shared content change must update the Chinese default file and its `.en.md` counterpart in the same commit. `fallback_to_default: false` is intentional: a missing translation fails the build rather than silently showing Chinese. Verify with `python scripts/check_i18n.py`.

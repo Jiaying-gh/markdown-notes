@@ -8,7 +8,7 @@
 
   var STORAGE_KEY = "site-language";
   // The first entry is the GitHub Pages project sub-path; "/" is local preview.
-  var BASE_PATHS = ["/markdown-notes/", "/"];
+  var BASE_PATHS = ["/personal-site/", "/"];
 
   function readPreference() {
     try {

@@ -27,7 +27,7 @@
 
 **2026.03 - 至今 ｜ 个人站点**
 
-- 使用 MkDocs 搭建个人站点（https://jiaying-gh.github.io/markdown-notes/）。
+- 使用 MkDocs 搭建个人站点（https://jiaying-gh.github.io/personal-site/）。
 - 基于 Docs-as-Code 理念，通过 VS Code 编写 Markdown 文件，用于展示本人曾交付的安装文档、用户手册示例及个人笔记。
 - 使用 Markdown 插件 Admonition 拓展渲染样式。
 - 使用 Git 管理文档版本，通过 GitHub Pages 实现自动化部署。
