@@ -1,0 +1,13 @@
+# DeepSeek Harness loader patch for this checkout's local mail MCP server.
+# Install the .dsh directory as a local DSH bundle (see README.md) to activate it.
+- insert:
+    - id: local-mail-mcp
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: mail-server
+        transport: stdio
+        command: 'D:/学习软件/python.exe'
+        args:
+          - 'D:/技术写作_技术栈实践/markdown 练习/Github 作品集_Markdown 语法/.dsh/mail_server.py'
+        cwd: 'D:/技术写作_技术栈实践/markdown 练习/Github 作品集_Markdown 语法'
+        failOnStartupError: true

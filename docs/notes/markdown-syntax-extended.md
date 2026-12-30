@@ -1,40 +1,40 @@
-# Extended
+# 扩展语法
 
-## Tables
-### Create Tables
-Use three hyphens or more to create the table head and use pipes to create a column.
+## 表格
+### 创建表格
+使用三个或更多连字符创建表头，使用竖线分隔列。
 
-The following table shows the rendered output.
+下表展示了渲染后的效果。
 
-|Trees |Growth Cycle|
+|树木 |生长周期|
 |------|------------|
-|Oak   |Annual      |
-|Lemon |Semi-annual |
+|橡树   |每年      |
+|柠檬 |每半年 |
 
-### Align Columns
-To align columns to the left, right, or center, add the colon ":" to the left, right, or on both sides of the hyphen.
+### 对齐列
+要将列左对齐、右对齐或居中对齐，请在连字符的左侧、右侧或两侧添加冒号“:”。
 
-|Trees   |Growth Cycle  |Leaf Size|
+|树木   |生长周期  |叶片大小|
 |:-------|:------------:|--------:|
-|Oak     |Annual        |Large    |
-|Lemon   |Semi-annual   |Small    |
+|橡树     |每年        |大    |
+|柠檬   |每半年   |小    |
 
-### Add Other Elements in a Table
-You can add code, links, and emphasis.
+### 在表格中添加其他元素
+你可以在表格中添加代码、链接和强调。
 
-|Trees   |Growth Cycle  |Link|
+|树木   |生长周期  |链接|
 |:-------|:------------:|--------:|
-|Oak     |Annual        |`This is an example code block`|
-|Lemon   |Semi-annual   |[lemon tree](https://uscitrusnursery.com/cdn/shop/articles/lemon-tree_1c2bd620-e725-4c4b-afec-d6cb651a6f4c.jpg?v=1765117676)|
+|橡树     |每年        |`This is an example code block`|
+|柠檬   |每半年   |[柠檬树](https://uscitrusnursery.com/cdn/shop/articles/lemon-tree_1c2bd620-e725-4c4b-afec-d6cb651a6f4c.jpg?v=1765117676)|
 
-!!!tip Tip
-    To create tables quickly and with GUI, try [Markdown Tables Generator][].
+!!!tip "提示"
+    想通过图形界面快速创建表格，可以试试 [Markdown Tables Generator][]。
 
-!!!note Note
-    Separate a table with the previous content by at least a blank line, otherwise the table cannot be rendered as a table.
+!!!note "说明"
+    请至少用一个空行将表格与前面的内容隔开，否则表格无法渲染为表格。
 
-## Fenced Code Blocks
-Put three backticks before and after the code block.
+## 围栏代码块
+在代码块前后各放三个反引号。
 
 ```
 {
@@ -43,10 +43,10 @@ Put three backticks before and after the code block.
     "email": "sisuzanel@163.com"
 }
 ```
-## Syntax Highlighting
-This allows elements in fenced blocks to be rendered in colors for highlighting.
+## 语法高亮
+这样可以让围栏代码块中的元素以彩色渲染，实现高亮显示。
 
-Specify the language after the starting three backticks.
+在开头的三个反引号后指定语言。
 
 ```json
 {
@@ -56,91 +56,93 @@ Specify the language after the starting three backticks.
 }
 ```
 
-## Footnotes
-To add a footnote reference, add a caret and an identifier inside a pair of brackets.
-To add the footnote,  use another caret and number inside brackets with a colon and text.
+## 脚注
+要添加脚注引用，请在一对方括号内加上脱字符和标识符。
+要添加脚注，请再使用一个脱字符和数字，放在方括号内，后接冒号和脚注文本。
 
-!!!example Example
-    This line has a footnote.[^1]
+!!!example "示例"
+    这一行有一个脚注。[^1]
 
-## Heading IDs
-Enclose the custom ID in curly braces on the same line as the heading. 
+<a id="heading-ids"></a>
 
-!!!note Note
-    - Do not put spaces in heading IDs.
-    - To use heading IDs in MkDocs, use the  foliantcontrib.customids plug-in first.
+## 标题 ID
+将自定义 ID 用花括号括起来，放在标题所在行的末尾。 
 
-### Link to Heading IDs
-Create a standard link with a number sign "#" followed by the heading ID
+!!!note "说明"
+    - 标题 ID 中不要包含空格。
+    - 要在 MkDocs 中使用标题 ID，请先使用 foliantcontrib.customids 插件。
 
-!!!example Example
-    To know how to create a heading ID, see [Heading IDs](#Heading-IDs).
+### 链接到标题 ID
+创建一个标准链接，在井号“#”后紧跟标题 ID
 
-## Definition List
-To create a definition list, type the term on the first line. On the next line, type a colon followed by a space and the definition.
+!!!example "示例"
+    要了解如何创建标题 ID，请参阅[标题 ID](#heading-ids)。
 
-!!!example Example
+## 定义列表
+要创建定义列表，请在第一行输入术语。在下一行输入冒号、一个空格，然后输入定义。
+
+!!!example "示例"
     Markdown
-    : a lightweight markup language
+    : 一种轻量级标记语言
 
     VS code
-    : a programming editor
+    : 一款编程编辑器
 
-## Strikethrough
-Put two tilde symbols "~" before and after the words.
+## 删除线
+在文字前后各加两个波浪号“~”。
 
-!!!example Example
-    You can ~~strikethrough words~~.
+!!!example "示例"
+    你可以使用 ~~删除线~~ 删除这些文字。
 
-## Task List
- To create a task list, add dashes (-) and brackets with a space ([ ]) in front of task list items.
+## 任务列表
+ 要创建任务列表，请在任务列表项前加上短横线（-）和带一个空格的方括号（[ ]）。
 
-!!!example Example
-    - [ ] Push Extended.md to GitHub
-    - [ ] Design the structure of my portfolio
+!!!example "示例"
+    - [ ] 把 Extended.md 推送到 GitHub
+    - [ ] 设计我的作品集结构
 
-### Check a Task List
-To check a task list, put an x in between the brackets.
+### 勾选任务列表
+要勾选任务列表项，请在方括号中放入一个 x。
 
-!!!example Example
-    - [x] Push Extended.md to GitHub
-    - [ ] Design the structure of my portfolio
+!!!example "示例"
+    - [x] 把 Extended.md 推送到 GitHub
+    - [ ] 设计我的作品集结构
 
-## Emoji
-- Copy and paste the emoji in the md file.
-- Enter the emoji shortcode.  
-  Refer to the [list of emoji shortcodes][].
+## 表情符号
+- 把表情符号复制粘贴到 md 文件中。
+- 输入表情符号简码。  
+  请参阅[表情符号简码列表][]。
 
-!!!example Example
-    Glad to meet you!:smiley:  
-    Do you think three-body people are real?:alien:  
-    How about we go and get our nails done?:nail_care:
+!!!example "示例"
+    很高兴认识你！:smiley:  
+    你觉得三体人真的存在吗？:alien:  
+    我们去做美甲怎么样？:nail_care:
 
-## Word Highlighting
- To highlight words, use two equal signs (==) before and after the words.
+## 文字高亮
+ 要为文字添加高亮，请在文字前后各加两个等号（==）。
 
-!!!example Example
-    This is a ==very important== note.
+!!!example "示例"
+    这是一条 ==非常重要== 的说明。
 
-## Subscript
-To create a subscript, use one tilde symbol (~) before and after the characters.
+## 下标
+要创建下标，请在字符前后各加一个波浪号（~）。
 
-!!!example Example
-    Charge your phone with 5V ~AC~.
+!!!example "示例"
+    用 5V ~AC~ 给手机充电。
 
-!!!note Note
-    Some applications use this syntax for strikethrough.
+!!!note "说明"
+    有些应用使用这种语法表示删除线。
 
-## Superscript
- To create a superscript, use one caret symbol (^) before and after the characters.
+## 上标
+ 要创建上标，请在字符前后各加一个脱字符（^）。
 
-!!!example Example
+!!!example "示例"
     E=MC^2^.
 
-[^1]: This is a footnote.   
+[^1]: 这是一个 Markdown 脚注。   
     `This is a footnote`
 
 
-[Markdown Tables Generator]: (https://www.tablesgenerator.com/markdown_tables#)
-[list of emoji shortcodes]: https://www.markdownguide.org/extended-syntax/
+[Markdown Tables Generator]: https://www.tablesgenerator.com/markdown_tables
+[表情符号简码列表]: https://www.markdownguide.org/extended-syntax/
 

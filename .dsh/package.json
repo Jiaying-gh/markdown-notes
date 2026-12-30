@@ -1,0 +1,11 @@
+{
+  "name": "@local/tech-writing-harness",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Project-local DeepSeek Harness bundle for the technical-writing portfolio (mail MCP server).",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
